@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Management Strategy - Product Evolution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Toast Brand Colors */
+        :root {
+            --brand-50: #FF4000;
+            --primary-blue-50: #5C69C3; /* Free version */
+            --primary-blue-100: #002180; /* Paid version */
+            --gray-0: #F7F7F7;
+            --gray-25: #F0F0F0;
+            --gray-50: #E5E5E5;
+            --gray-75: #9A9A9A;
+            --gray-100: #666666;
+            --gray-110: #474747;
+            --gray-125: #252525;
+            --white: #FFFFFF;
+            --info-0: #ECF0FB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--white);
+            color: var(--gray-125);
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .chart-container {
+            flex: 1;
+            padding: 60px 40px;
+            background-color: var(--white);
+            transition: margin-right 0.3s ease;
+        }
+
+        .chart-container.panel-open {
+            margin-right: 500px;
+        }
+
+        h1 {
+            font-family: 'Effra', 'Source Sans Pro', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gray-125);
+            margin-bottom: 40px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background-color: var(--white);
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .chart-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .chart-lines svg {
+            pointer-events: auto;
+        }
+
+        .phase-columns-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .phase-column {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .phase-column:hover {
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+            transform: translateY(-2px);
+        }
+
+        .phase-header {
+            position: absolute;
+            background-color: var(--info-0);
+            border: 1px solid var(--gray-50);
+            border-radius: 4px;
+        }
+
+        .phase-body {
+            position: absolute;
+            background-color: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: 4px;
+        }
+
+        .phase-title {
+            position: absolute;
+            font-family: 'Effra', 'Source Sans Pro', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gray-125);
+            text-align: center;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .phase-subtitle {
+            position: absolute;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 14px;
+            color: var(--gray-100);
+            text-align: center;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .phase-note {
+            position: absolute;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 12px;
+            color: var(--gray-75);
+            font-style: italic;
+            text-align: center;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .phase-divider {
+            position: absolute;
+            background-color: #E5E5E5;
+            width: 1px;
+        }
+
+        .value-line {
+            fill: none;
+            stroke-width: 3;
+            transition: stroke-width 0.2s ease;
+            z-index: 10;
+        }
+
+        .value-line:hover {
+            stroke-width: 4;
+        }
+
+        .line-free {
+            stroke: var(--primary-blue-50);
+        }
+
+        .line-paid {
+            stroke: var(--primary-blue-100);
+        }
+
+        .line-unified {
+            stroke: #252525;
+        }
+
+        .axis-label {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            fill: var(--gray-125);
+        }
+
+        .line-label {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .line-label.free {
+            fill: var(--primary-blue-50);
+        }
+
+        .line-label.paid {
+            fill: var(--primary-blue-100);
+        }
+
+        .axis-line {
+            stroke: var(--gray-100);
+            stroke-width: 2;
+        }
+
+        .tooltip {
+            position: absolute;
+            background-color: var(--gray-125);
+            color: var(--white);
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            max-width: 300px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .tooltip.visible {
+            opacity: 1;
+        }
+
+        .tooltip-title {
+            font-family: 'Effra', 'Source Sans Pro', sans-serif;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .tooltip-subtitle {
+            font-size: 12px;
+            color: var(--gray-50);
+            margin-bottom: 8px;
+        }
+
+        .tooltip-goals {
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .tooltip-goals strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Side Panel */
+        .side-panel {
+            position: fixed;
+            right: -500px;
+            top: 0;
+            width: 500px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .side-panel.open {
+            right: 0;
+        }
+
+        .panel-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--gray-50);
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            z-index: 10;
+        }
+
+        .panel-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray-100);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .panel-close:hover {
+            background-color: var(--gray-0);
+        }
+
+        .panel-title {
+            font-family: 'Effra', 'Source Sans Pro', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-125);
+            margin-bottom: 8px;
+        }
+
+        .panel-subtitle {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 14px;
+            color: var(--gray-100);
+        }
+
+        .panel-content {
+            padding: 24px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-family: 'Effra', 'Source Sans Pro', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-125);
+            margin-bottom: 16px;
+        }
+
+        .goals-list, .features-list {
+            list-style: none;
+        }
+
+        .goals-list li, .features-list li {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 14px;
+            color: var(--gray-125);
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .goals-list li:before, .features-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue-75);
+            font-weight: bold;
+        }
+
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .feature-card {
+            background-color: var(--gray-0);
+            border: 1px solid var(--gray-50);
+            border-radius: 4px;
+            padding: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .feature-card-title {
+            font-family: 'Effra', 'Source Sans Pro', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-125);
+            margin-bottom: 8px;
+        }
+
+        .feature-card-description {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 12px;
+            color: var(--gray-100);
+            line-height: 1.5;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            display: flex;
+            gap: 24px;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 14px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-line {
+            width: 30px;
+            height: 3px;
+        }
+
+        .legend-line.free {
+            background-color: var(--primary-blue-50);
+        }
+
+        .legend-line.paid {
+            background-color: var(--primary-blue-100);
+        }
+
+        .legend-line.unified {
+            background-color: #252525;
+        }
+
+        .foundation-toggle {
+            position: absolute;
+            top: 100px;
+            left: 40px;
+            padding: 8px 16px;
+            margin-top: 16px;
+            margin-bottom: 16px;
+            background-color: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: 20px;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-125);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .foundation-toggle:hover {
+            background-color: var(--gray-0);
+        }
+
+        .foundation-toggle.active {
+            background-color: var(--gray-125);
+            color: var(--white);
+            border-color: var(--gray-125);
+        }
+
+        .feature-overlay {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.32);
+            border: 1px solid var(--gray-50);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 14px;
+            color: var(--gray-125);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            pointer-events: auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 3;
+        }
+
+        .feature-overlay-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-overlay-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .feature-overlay-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gray-125);
+            line-height: 1.2;
+        }
+
+        .feature-overlay-description {
+            font-weight: 300;
+            font-size: 14px;
+            color: var(--gray-125);
+            line-height: 1.2;
+        }
+
+        .feature-overlay.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="chart-container" id="chartContainer">
+            <h1>Device Management Product Evolution</h1>
+            <button class="foundation-toggle" id="foundationToggle">Show key features</button>
+            <div class="chart-wrapper">
+                <!-- Background layer: Phase columns and feature overlays -->
+                <div class="phase-columns-container" id="phaseColumnsContainer">
+                    <!-- Phase columns and feature chips will be added here -->
+                </div>
+                <!-- Foreground layer: Lines and axes -->
+                <svg id="chartLines" class="chart-lines" viewBox="0 0 1500 600" preserveAspectRatio="xMidYMid meet">
+                    <!-- Lines and axes will be drawn here -->
+                </svg>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-line unified"></div>
+                        <span>Foundation</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-line free"></div>
+                        <span>Free</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-line paid"></div>
+                        <span>Paid</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tooltip" id="tooltip"></div>
+
+        <div class="side-panel" id="sidePanel">
+            <div class="panel-header">
+                <button class="panel-close" id="closePanel">×</button>
+                <h2 class="panel-title" id="panelTitle"></h2>
+                <p class="panel-subtitle" id="panelSubtitle"></p>
+            </div>
+            <div class="panel-content" id="panelContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Phase data
+        const phases = [
+            {
+                id: 'alpha',
+                title: 'Alpha',
+                subtitle: 'Foundation',
+                x: 100,
+                width: 200,
+                goals: [
+                    'Validate that the foundational direction meets IT manager needs',
+                    'Build confidence in core infrastructure and data flow',
+                    'Test initial usability in multi-location environments'
+                ],
+                description: 'Establishing the baseline. This phase is about validating customer needs, building confidence in the architecture, and ensuring core workflows are feasible',
+                keyFeatures: [
+                    'Multi-Location Summary View',
+                    'Profiles Phase 1 (Single Location)',
+                    'Device Details Enhancements'
+                ],
+                allFeatures: [
+                    {
+                        title: 'Multi-Location Summary View',
+                        description: 'Provides IT managers cross-location visibility on a summary dashboard. Gives a high level overview of device status and alerts across all locations in a parent account'
+                    },
+                    {
+                        title: 'Profiles Phase 1 (Single Location)',
+                        description: 'Allowing customers to create, edit, and manage profiles for the first time. Goal is for them to learn the UX/UI (and get feedback on that) as well as give them access to create templates in order to apply or disable locktask from devices remotely.'
+                    },
+                    {
+                        title: 'Device Details Enhancements',
+                        description: 'Richer Guardian reporting! The main driver for this feature is the ability to see what policy is actively on a device. This feature also introduces the enhanced device reporting capabilities.'
+                    },
+                    {
+                        title: 'Push Policy',
+                        description: 'Supporting feature for policy management'
+                    },
+                    {
+                        title: 'Intercom Support',
+                        description: 'Supporting feature for customer communication'
+                    },
+                    {
+                        title: 'Device Commands Migration',
+                        description: 'Internal only - migration of device commands functionality'
+                    }
+                ]
+            },
+            {
+                id: 'closed-beta',
+                title: 'Closed Beta',
+                subtitle: 'Core Feature Set',
+                x: 350,
+                width: 200,
+                goals: [
+                    'Confirm usability of individual device POSConfig setup and Profiles workflows',
+                    'Introduce key self-service features/tools like custom alerting and Warranty Information',
+                    'Ensure full device lifecycle integrates into Device Hub (showing shipping status and allowing preconfiguration)'
+                ],
+                description: 'Delivering the core feature set, particularly around configurability. Ensures customers can configure and manage devices with confidence in a single-location context.',
+                keyFeatures: [
+                    'POSConfig (Single Location + Device)',
+                    'Devices appear in Device Hub upon ordering',
+                    'Warranty Information',
+                    'Custom Alerts',
+                    'Device Hub support of card readers & peripherals'
+                ],
+                allFeatures: [
+                    {
+                        title: 'POSConfig (Single Location + Device)',
+                        description: 'One of the key unlocks of device management. This project will integrate POSConfig settings into profiles as well as on the individual device pages in Device Hub. This will be the customer\'s first opportunity to configure these settings outside of the device (which is a huge pain point currently). It will also help Care with individual device troubleshooting by giving them visibility to major device settings'
+                    },
+                    {
+                        title: 'Devices appear in Device Hub upon ordering',
+                        description: 'Right now, devices only appear in device hub after they have been turned on. This project would sync up the shipping information so devices would appear (and be able to be configured) prior to arrival'
+                    },
+                    {
+                        title: 'Warranty Information',
+                        description: 'Surfacing up warranty information in Device Hub: enable faster, more accurate warranty verification across Toast devices, improving Care team efficiency, reducing RMA delays, and enhancing customer trust in device replacement workflows, and the overall device troubleshooting experience.'
+                    },
+                    {
+                        title: 'Custom Alerts',
+                        description: 'Initial version of real-time alerting based on device telemetry and events. Customers want the ability to customize getting notified via email/texts about different alerts.'
+                    },
+                    {
+                        title: 'Device Hub support of card readers & peripherals',
+                        description: 'Inclusion of all Toast devices in Device Hub'
+                    },
+                    {
+                        title: 'Foundational Alerting System',
+                        description: 'Supporting feature for alert infrastructure'
+                    },
+                    {
+                        title: 'Toast Authenticator (SSO)',
+                        description: 'Supporting feature for authentication'
+                    },
+                    {
+                        title: 'Device Licensing',
+                        description: 'Supporting feature for device license management'
+                    },
+                    {
+                        title: 'Self-RMA',
+                        description: 'Supporting feature for self-service RMA'
+                    },
+                    {
+                        title: 'Toast IQ integration',
+                        description: 'Foundational AI pipeline integration'
+                    }
+                ]
+            },
+            {
+                id: 'open-beta',
+                title: 'Open Beta',
+                subtitle: 'Scaling & Multi-Location',
+                x: 600,
+                width: 200,
+                goals: [
+                    'Ensure policies can be applied across multiple locations',
+                    'Provide proactive metrics to surface issues before downtime',
+                    'Simplify onboarding with default shipping profiles'
+                ],
+                description: 'Expanding scope from single locations to enterprise fleets. This phase validates scale, consistency, and proactive device insights',
+                keyFeatures: [
+                    'Multi-Location Mission Control',
+                    'Multi-Location Profiles Support',
+                    'Remote Access'
+                ],
+                allFeatures: [
+                    {
+                        title: 'Multi-Location Mission Control',
+                        description: 'An optimized landing page for all things device hub across all locations.'
+                    },
+                    {
+                        title: 'Multi-Location Profiles Support',
+                        description: 'Support profiles for policies & POS configs across multi location'
+                    },
+                    {
+                        title: 'Remote Access',
+                        description: 'Provide remote access to the device fleet (remote view and remote control)'
+                    },
+                    {
+                        title: 'Enhanced Alerts',
+                        description: 'Supporting feature for improved alerting capabilities'
+                    },
+                    {
+                        title: 'Device Groups',
+                        description: 'Supporting feature for device grouping and management'
+                    },
+                    {
+                        title: 'Networking & Performance Metrics',
+                        description: 'Supporting feature for networking and performance monitoring in Device Hub'
+                    }
+                ]
+            },
+            {
+                id: 'ga',
+                title: '*GA',
+                subtitle: '',
+                x: 850,
+                width: 200,
+                note: '*Under commercialization review',
+                goals: [
+                    'Deliver a market-ready product with monetization opportunities'
+                ],
+                description: 'Delivering a market-ready product with monetization opportunities',
+                keyFeatures: [
+                    'Hardware EOS/EOL Upgrade Nudges',
+                    'Predictive/Proactive Alerting'
+                ],
+                allFeatures: [
+                    {
+                        title: 'Hardware EOS/EOL Upgrade Nudges',
+                        description: 'Guides customers to replace or upgrade aging hardware.'
+                    },
+                    {
+                        title: 'Predictive/Proactive Alerting',
+                        description: 'Moves from reactive to predictive device insights.'
+                    }
+                ]
+            },
+            {
+                id: 'exploration',
+                title: 'Exploration',
+                subtitle: '',
+                x: 1100,
+                width: 200,
+                goals: [
+                    'Build on ecosystem to create differentiated, end-to-end device experiences'
+                ],
+                description: 'Build on ecosystem to create differentiated, end-to-end device experiences',
+                keyFeatures: [],
+                allFeatures: []
+            }
+        ];
+
+        // Line path data - will be calculated based on axis origin
+        // Note: Y coordinates are inverted (smaller y = higher value on chart)
+        // The origin is at (0, axisOriginY) where axisOriginY = phaseTop + phaseHeight
+        // Alpha: x: 100-300, Closed Beta: x: 350-550
+        const getLineData = (axisOriginY) => {
+            const divergenceX = 450; // Middle of Closed Beta (350 + 100)
+            const divergenceY = axisOriginY - 90; // Value at divergence point
+            
+            return {
+                unified: [
+                    { x: 0, y: axisOriginY }, // Start from origin (0,0) - intersection of axes
+                    { x: 100, y: axisOriginY - 30 }, // Before Alpha column
+                    { x: 150, y: axisOriginY - 50 }, // Start in Alpha
+                    { x: 300, y: axisOriginY - 70 }, // End of Alpha
+                    { x: 350, y: axisOriginY - 80 }, // Start of Closed Beta
+                    { x: divergenceX, y: divergenceY }, // Middle of Closed Beta (divergence point)
+                ],
+                free: [
+                    { x: divergenceX, y: divergenceY }, // Divergence point (middle of Closed Beta)
+                    { x: 550, y: axisOriginY - 100 }, // End of Closed Beta
+                    { x: 650, y: axisOriginY - 130 }, // Open Beta
+                    { x: 900, y: axisOriginY - 150 }, // GA
+                    { x: 1300, y: axisOriginY - 170 }  // End of Exploration column
+                ],
+                paid: [
+                    { x: divergenceX, y: divergenceY }, // Divergence point (middle of Closed Beta)
+                    { x: 550, y: axisOriginY - 200 }, // End of Closed Beta (higher value, but lower than before)
+                    { x: 650, y: axisOriginY - 250 }, // Open Beta (higher value, but lower than before)
+                    { x: 900, y: axisOriginY - 300 }, // GA (much higher value, but lower than before)
+                    { x: 1300, y: axisOriginY - 350 }  // End of Exploration column
+                ]
+            };
+        };
+
+        // Initialize chart
+        function initChart() {
+            const phaseColumnsContainer = document.getElementById('phaseColumnsContainer');
+            const linesSvg = document.getElementById('chartLines');
+            const chartHeight = 600;
+            const chartWidth = 1400;
+            const phaseHeight = 500;
+            const phaseHeaderHeight = 80;
+            const phaseTop = 50;
+            const columnBottomPadding = 16; // Padding between columns and x-axis
+            const axisOriginX = 0;
+            const axisOriginY = phaseTop + phaseHeight; // Bottom of chart area (x-axis position)
+            const yAxisTop = phaseTop + phaseHeaderHeight; // Y-axis stops below phase titles
+
+            // Calculate scale factor for responsive positioning
+            const containerRect = phaseColumnsContainer.getBoundingClientRect();
+            const scaleX = containerRect.width / chartWidth;
+            const scaleY = containerRect.height / chartHeight;
+
+            // Draw phase columns as divs
+            phases.forEach(phase => {
+                const column = document.createElement('div');
+                column.classList.add('phase-column');
+                column.setAttribute('data-phase-id', phase.id);
+                
+                // Position the column using percentage-based positioning
+                const leftPercent = (phase.x / chartWidth) * 100;
+                const widthPercent = (phase.width / chartWidth) * 100;
+                column.style.left = `${leftPercent}%`;
+                column.style.width = `${widthPercent}%`;
+                column.style.top = `${(phaseTop / chartHeight) * 100}%`;
+                column.style.height = `${((phaseHeight - columnBottomPadding) / chartHeight) * 100}%`;
+
+                // Phase header
+                const header = document.createElement('div');
+                header.classList.add('phase-header');
+                header.style.left = '0';
+                header.style.top = '0';
+                header.style.width = '100%';
+                header.style.height = `${(phaseHeaderHeight / (phaseHeight - columnBottomPadding)) * 100}%`;
+
+                // Phase body (with 16px padding from x-axis)
+                const body = document.createElement('div');
+                body.classList.add('phase-body');
+                body.style.left = '0';
+                body.style.top = `${(phaseHeaderHeight / (phaseHeight - columnBottomPadding)) * 100}%`;
+                body.style.width = '100%';
+                body.style.height = `${((phaseHeight - phaseHeaderHeight - columnBottomPadding) / (phaseHeight - columnBottomPadding)) * 100}%`;
+
+                // Phase title
+                const title = document.createElement('div');
+                title.classList.add('phase-title');
+                title.style.top = `${(35 / (phaseHeight - columnBottomPadding)) * 100}%`;
+                title.textContent = phase.title;
+
+                // Phase subtitle (only if it exists)
+                if (phase.subtitle) {
+                    const subtitle = document.createElement('div');
+                    subtitle.classList.add('phase-subtitle');
+                    subtitle.style.top = `${(55 / (phaseHeight - columnBottomPadding)) * 100}%`;
+                    subtitle.textContent = phase.subtitle;
+                    column.appendChild(subtitle);
+                }
+
+                // Phase note (if exists)
+                if (phase.note) {
+                    const note = document.createElement('div');
+                    note.classList.add('phase-note');
+                    note.style.top = `${((phase.subtitle ? 70 : 55) / (phaseHeight - columnBottomPadding)) * 100}%`;
+                    note.textContent = phase.note;
+                    column.appendChild(note);
+                }
+
+                // Divider line (except for first phase)
+                if (phase.x > 100) {
+                    const divider = document.createElement('div');
+                    divider.classList.add('phase-divider');
+                    divider.style.left = '0';
+                    divider.style.top = '0';
+                    divider.style.height = `${((axisOriginY - columnBottomPadding - phaseTop) / (phaseHeight - columnBottomPadding)) * 100}%`;
+                    column.appendChild(divider);
+                }
+
+                column.appendChild(header);
+                column.appendChild(body);
+                column.appendChild(title);
+
+                phaseColumnsContainer.appendChild(column);
+            });
+
+            // Draw axes and lines in lines SVG
+            // Y-axis line (vertical) - extends beyond phase columns (from top to bottom)
+            const yAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            yAxis.classList.add('axis-line');
+            yAxis.setAttribute('x1', axisOriginX);
+            yAxis.setAttribute('y1', 0); // Start from top of chart
+            yAxis.setAttribute('x2', axisOriginX);
+            yAxis.setAttribute('y2', axisOriginY);
+            linesSvg.appendChild(yAxis);
+
+            // X-axis line (horizontal) - extends beyond phase columns
+            const xAxisExtension = 100; // Extend 100px beyond the last phase column
+            const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            xAxis.classList.add('axis-line');
+            xAxis.setAttribute('x1', axisOriginX);
+            xAxis.setAttribute('y1', axisOriginY);
+            xAxis.setAttribute('x2', chartWidth + xAxisExtension); // Extend beyond chart width
+            xAxis.setAttribute('y2', axisOriginY);
+            linesSvg.appendChild(xAxis);
+
+            // Get line data based on axis origin
+            const lineData = getLineData(axisOriginY);
+            
+            // Unified line (from origin through Alpha and into Closed Beta, then diverges)
+            const unifiedPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            unifiedPath.classList.add('value-line', 'line-unified');
+            const unifiedPathData = `M ${lineData.unified[0].x} ${lineData.unified[0].y} L ${lineData.unified[1].x} ${lineData.unified[1].y} L ${lineData.unified[2].x} ${lineData.unified[2].y} L ${lineData.unified[3].x} ${lineData.unified[3].y} L ${lineData.unified[4].x} ${lineData.unified[4].y} L ${lineData.unified[5].x} ${lineData.unified[5].y}`;
+            unifiedPath.setAttribute('d', unifiedPathData);
+            linesSvg.appendChild(unifiedPath);
+
+            // Free line (from divergence point at start of Closed Beta)
+            const freePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            freePath.classList.add('value-line', 'line-free');
+            const freePathData = `M ${lineData.free[0].x} ${lineData.free[0].y} L ${lineData.free[1].x} ${lineData.free[1].y} L ${lineData.free[2].x} ${lineData.free[2].y} L ${lineData.free[3].x} ${lineData.free[3].y} L ${lineData.free[4].x} ${lineData.free[4].y}`;
+            freePath.setAttribute('d', freePathData);
+            linesSvg.appendChild(freePath);
+
+            // Paid line (from divergence point at start of Closed Beta)
+            const paidPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            paidPath.classList.add('value-line', 'line-paid');
+            const paidPathData = `M ${lineData.paid[0].x} ${lineData.paid[0].y} L ${lineData.paid[1].x} ${lineData.paid[1].y} L ${lineData.paid[2].x} ${lineData.paid[2].y} L ${lineData.paid[3].x} ${lineData.paid[3].y} L ${lineData.paid[4].x} ${lineData.paid[4].y}`;
+            paidPath.setAttribute('d', paidPathData);
+            linesSvg.appendChild(paidPath);
+
+            // Add "Free" label at the end of the free line
+            const freeLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            freeLabel.classList.add('line-label', 'free');
+            const freeEndX = lineData.free[lineData.free.length - 1].x;
+            const freeEndY = lineData.free[lineData.free.length - 1].y;
+            freeLabel.setAttribute('x', freeEndX + 10);
+            freeLabel.setAttribute('y', freeEndY);
+            freeLabel.setAttribute('text-anchor', 'start');
+            freeLabel.setAttribute('dominant-baseline', 'middle');
+            freeLabel.textContent = 'Free';
+            linesSvg.appendChild(freeLabel);
+
+            // Add "Paid" label at the end of the paid line
+            const paidLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            paidLabel.classList.add('line-label', 'paid');
+            const paidEndX = lineData.paid[lineData.paid.length - 1].x;
+            const paidEndY = lineData.paid[lineData.paid.length - 1].y;
+            paidLabel.setAttribute('x', paidEndX + 10);
+            paidLabel.setAttribute('y', paidEndY);
+            paidLabel.setAttribute('text-anchor', 'start');
+            paidLabel.setAttribute('dominant-baseline', 'middle');
+            paidLabel.textContent = 'Paid';
+            linesSvg.appendChild(paidLabel);
+
+            // Y-axis label (positioned at top of Y-axis, below phase titles)
+            const yAxisLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            yAxisLabel.classList.add('axis-label');
+            yAxisLabel.setAttribute('x', 20);
+            yAxisLabel.setAttribute('y', yAxisTop + 20);
+            yAxisLabel.setAttribute('text-anchor', 'middle');
+            yAxisLabel.setAttribute('transform', `rotate(-90, 20, ${yAxisTop + 20})`);
+            yAxisLabel.textContent = 'Value';
+            linesSvg.appendChild(yAxisLabel);
+
+            // X-axis label
+            const xAxisLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            xAxisLabel.classList.add('axis-label');
+            xAxisLabel.setAttribute('x', chartWidth / 2);
+            xAxisLabel.setAttribute('y', chartHeight - 10);
+            xAxisLabel.setAttribute('text-anchor', 'middle');
+            xAxisLabel.textContent = 'Phases';
+            linesSvg.appendChild(xAxisLabel);
+        }
+
+        // Tooltip functionality - wait for chart to initialize
+        setTimeout(() => {
+            const tooltip = document.getElementById('tooltip');
+            const phaseColumns = document.querySelectorAll('.phase-column');
+
+            phaseColumns.forEach(column => {
+                const phaseId = column.getAttribute('data-phase-id');
+                const phase = phases.find(p => p.id === phaseId);
+
+                column.addEventListener('mouseenter', (e) => {
+                    const rect = column.getBoundingClientRect();
+                    
+                    let html = `<div class="tooltip-title">${phase.title}</div>`;
+                    if (phase.subtitle) {
+                        html += `<div class="tooltip-subtitle">${phase.subtitle}</div>`;
+                    }
+                    if (phase.description) {
+                        html += `<div class="tooltip-goals" style="margin-top: 8px;">${phase.description}</div>`;
+                    }
+
+                    tooltip.innerHTML = html;
+                    tooltip.classList.add('visible');
+                    
+                    // Calculate tooltip position
+                    const tooltipWidth = 300; // max-width from CSS
+                    const tooltipHeight = tooltip.offsetHeight;
+                    const spacing = 10;
+                    
+                    // Horizontal position - center above the column
+                    let left = rect.left + rect.width / 2 - tooltipWidth / 2;
+                    // Ensure tooltip doesn't go off the left edge
+                    if (left < 10) {
+                        left = 10;
+                    }
+                    // Ensure tooltip doesn't go off the right edge
+                    if (left + tooltipWidth > window.innerWidth - 10) {
+                        left = window.innerWidth - tooltipWidth - 10;
+                    }
+                    
+                    // Vertical position - try above first
+                    let top = rect.top - tooltipHeight - spacing;
+                    // If tooltip would go above viewport, position it below instead
+                    if (top < 10) {
+                        top = rect.bottom + spacing;
+                    }
+                    // Ensure tooltip doesn't go off the bottom edge
+                    if (top + tooltipHeight > window.innerHeight - 10) {
+                        top = window.innerHeight - tooltipHeight - 10;
+                    }
+                    
+                    tooltip.style.left = left + 'px';
+                    tooltip.style.top = top + 'px';
+                });
+
+                column.addEventListener('mouseleave', () => {
+                    tooltip.classList.remove('visible');
+                });
+
+                column.addEventListener('click', () => {
+                    openPanel(phase);
+                });
+            });
+        }, 100);
+
+        // Side panel functionality
+        const sidePanel = document.getElementById('sidePanel');
+        const chartContainer = document.getElementById('chartContainer');
+        const closePanel = document.getElementById('closePanel');
+        const panelTitle = document.getElementById('panelTitle');
+        const panelSubtitle = document.getElementById('panelSubtitle');
+        const panelContent = document.getElementById('panelContent');
+
+        function openPanel(phase) {
+            panelTitle.textContent = phase.title;
+            panelSubtitle.textContent = phase.subtitle || '';
+            
+            let content = '';
+            
+            // Phase description
+            if (phase.description) {
+                content += `
+                    <div class="section">
+                        <p style="font-family: 'Source Sans Pro', sans-serif; font-size: 14px; color: var(--gray-125); line-height: 1.6;">${phase.description}</p>
+                    </div>
+                `;
+            }
+            
+            content += `
+                <div class="section">
+                    <h3 class="section-title">Phase Goals</h3>
+                    <ul class="goals-list">
+            `;
+            phase.goals.forEach(goal => {
+                content += `<li>${goal}</li>`;
+            });
+            content += `</ul></div>`;
+
+            if (phase.keyFeatures && phase.keyFeatures.length > 0) {
+                content += `
+                    <div class="section">
+                        <h3 class="section-title">Key Features</h3>
+                        <ul class="features-list">
+                `;
+                phase.keyFeatures.forEach(feature => {
+                    content += `<li>${feature}</li>`;
+                });
+                content += `</ul></div>`;
+            }
+
+            if (phase.allFeatures && phase.allFeatures.length > 0) {
+                content += `
+                    <div class="section">
+                        <h3 class="section-title">All Features</h3>
+                        <div class="kanban-board">
+                `;
+                phase.allFeatures.forEach(feature => {
+                    content += `
+                        <div class="feature-card">
+                            <div class="feature-card-title">${feature.title}</div>
+                            <div class="feature-card-description">${feature.description}</div>
+                        </div>
+                    `;
+                });
+                content += `</div></div>`;
+            }
+
+            panelContent.innerHTML = content;
+            sidePanel.classList.add('open');
+            chartContainer.classList.add('panel-open');
+        }
+
+        closePanel.addEventListener('click', () => {
+            sidePanel.classList.remove('open');
+            chartContainer.classList.remove('panel-open');
+        });
+
+        // Foundation features toggle
+        const foundationToggle = document.getElementById('foundationToggle');
+        const phaseColumnsContainer = document.getElementById('phaseColumnsContainer');
+        let overlaysVisible = false;
+
+        // Feature overlay data
+        const featureOverlayData = [
+            {
+                title: 'Device Hub',
+                description: 'Provide enhanced device insights, MLX, and proactive alerting',
+                startPhase: 'alpha',
+                endPhase: 'exploration',
+                icon: '📊' // Monitor/device icon placeholder
+            },
+            {
+                title: 'Device Profiles',
+                description: 'Enforce consistent policy, POS and Android settings',
+                startPhase: 'alpha',
+                startOffset: 0.5, // Second half of alpha
+                endPhase: 'open-beta',
+                icon: '📄' // Document/profile icon placeholder
+            },
+            {
+                title: 'Toast IQ',
+                description: 'Streamline device management with AI-powered insights',
+                startPhase: 'closed-beta',
+                endPhase: 'ga',
+                icon: '📄' // Document icon placeholder
+            },
+            {
+                title: 'Remote control and access',
+                description: 'Provide remote management toolings and access to the device fleet',
+                startPhase: 'open-beta',
+                endPhase: 'exploration',
+                icon: '📱' // Remote access icon placeholder
+            }
+        ];
+
+        function createFeatureOverlays() {
+            // Remove existing overlay elements (they have class 'feature-overlay')
+            const existingOverlays = phaseColumnsContainer.querySelectorAll('.feature-overlay');
+            existingOverlays.forEach(overlay => overlay.remove());
+
+            const chartHeight = 600;
+            const chartWidth = 1400;
+            const phaseTop = 50;
+            const phaseHeaderHeight = 80;
+            const yAxisTop = phaseTop + phaseHeaderHeight;
+
+            featureOverlayData.forEach((overlay, index) => {
+                const startPhase = phases.find(p => p.id === overlay.startPhase);
+                const endPhase = phases.find(p => p.id === overlay.endPhase);
+                
+                if (!startPhase || !endPhase) {
+                    console.warn(`Phase not found: ${overlay.startPhase} or ${overlay.endPhase}`);
+                    return;
+                }
+
+                // Calculate start x position with offset to avoid overlapping column border
+                const borderOffset = 8; // Offset in pixels to avoid column border overlap
+                let startX = startPhase.x; // Left edge of start phase column
+                if (overlay.startOffset) {
+                    // For second half of alpha, start at middle: 100 + (200 * 0.5) = 200
+                    startX = startPhase.x + (startPhase.width * overlay.startOffset);
+                }
+                // Add offset to start position
+                startX += borderOffset;
+
+                // Calculate end x position with offset to avoid overlapping column border
+                const endX = endPhase.x + endPhase.width - borderOffset; // Right edge of end phase column minus offset
+
+                // Calculate width from start to end
+                const width = endX - startX;
+
+                // Calculate y position (vertical positioning with spacing to prevent overlap)
+                // Increased spacing: 80px, 160px, 240px, 320px (80px spacing between each chip)
+                const yPositions = [yAxisTop + 80, yAxisTop + 160, yAxisTop + 240, yAxisTop + 320];
+                const y = yPositions[index] || (yAxisTop + 80 + (index * 80));
+
+                // Create overlay element
+                const overlayEl = document.createElement('div');
+                overlayEl.className = 'feature-overlay';
+                
+                // Use percentage-based positioning relative to chart dimensions (same as phase columns)
+                const leftPercent = (startX / chartWidth) * 100;
+                const widthPercent = (width / chartWidth) * 100;
+                const topPercent = (y / chartHeight) * 100;
+                
+                overlayEl.style.left = `${leftPercent}%`;
+                overlayEl.style.width = `${widthPercent}%`;
+                overlayEl.style.top = `${topPercent}%`;
+                overlayEl.style.transform = 'translateY(-50%)';
+                overlayEl.style.display = overlaysVisible ? 'flex' : 'none';
+
+                // Create icon
+                const iconEl = document.createElement('span');
+                iconEl.className = 'feature-overlay-icon';
+                iconEl.textContent = overlay.icon;
+
+                // Create content container
+                const contentEl = document.createElement('div');
+                contentEl.className = 'feature-overlay-content';
+
+                // Create title
+                const titleEl = document.createElement('div');
+                titleEl.className = 'feature-overlay-title';
+                titleEl.textContent = overlay.title;
+
+                // Create description
+                const descriptionEl = document.createElement('div');
+                descriptionEl.className = 'feature-overlay-description';
+                descriptionEl.textContent = overlay.description;
+
+                contentEl.appendChild(titleEl);
+                contentEl.appendChild(descriptionEl);
+
+                overlayEl.appendChild(iconEl);
+                overlayEl.appendChild(contentEl);
+                phaseColumnsContainer.appendChild(overlayEl);
+            });
+        }
+
+        foundationToggle.addEventListener('click', () => {
+            overlaysVisible = !overlaysVisible;
+            
+            if (overlaysVisible) {
+                foundationToggle.textContent = 'Hide key features';
+                foundationToggle.classList.add('active');
+                createFeatureOverlays();
+                // Show all feature overlays
+                const overlays = phaseColumnsContainer.querySelectorAll('.feature-overlay');
+                overlays.forEach(overlay => overlay.style.display = 'flex');
+            } else {
+                foundationToggle.textContent = 'Show key features';
+                foundationToggle.classList.remove('active');
+                // Hide all feature overlays
+                const overlays = phaseColumnsContainer.querySelectorAll('.feature-overlay');
+                overlays.forEach(overlay => overlay.style.display = 'none');
+            }
+        });
+
+        // Recalculate positions on window resize
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (overlaysVisible) {
+                    createFeatureOverlays();
+                }
+            }, 100);
+        });
+
+        // Initialize on load
+        initChart();
+    </script>
+</body>
+</html>
