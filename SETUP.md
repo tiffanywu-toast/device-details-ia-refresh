@@ -13,7 +13,11 @@ Your code is now deployed to:
    - Branch: `main`
    - Folder: `/ (root)`
 4. Click **Save**
-5. Your site will be available at: `https://tiffanywu-toast.github.toasttab.com/device-management-test-repo/`
+5. Your site will be available at one of these URLs (check your repository Settings → Pages for the exact URL):
+   - `https://pages.github.toasttab.com/tiffanywu-toast/device-management-test-repo/`
+   - `https://tiffanywu-toast.github.toasttab.com/device-management-test-repo/` (may have SSL certificate issues)
+   
+   **Note:** If you see SSL certificate errors, use the `pages.github.toasttab.com` URL format instead.
 
 Note: It may take a few minutes for the site to be available after enabling Pages.
 
