@@ -473,7 +473,7 @@
 
         .feature-overlay {
             position: absolute;
-            background-color: rgba(255, 255, 255, 0.32);
+            background-color: rgba(255, 255, 255, 0.54);
             border: 1px solid var(--gray-50);
             border-radius: 8px;
             padding: 12px 16px;
@@ -777,29 +777,20 @@
         const getLineData = (axisOriginY) => {
             const divergenceX = 450; // Middle of Closed Beta (350 + 100)
             const divergenceY = axisOriginY - 90; // Value at divergence point
+            const chartEndX = 1300; // End of Exploration column
             
             return {
                 unified: [
                     { x: 0, y: axisOriginY }, // Start from origin (0,0) - intersection of axes
-                    { x: 100, y: axisOriginY - 30 }, // Before Alpha column
-                    { x: 150, y: axisOriginY - 50 }, // Start in Alpha
-                    { x: 300, y: axisOriginY - 70 }, // End of Alpha
-                    { x: 350, y: axisOriginY - 80 }, // Start of Closed Beta
-                    { x: divergenceX, y: divergenceY }, // Middle of Closed Beta (divergence point)
+                    { x: divergenceX, y: divergenceY } // Middle of Closed Beta (divergence point) - straight line
                 ],
                 free: [
                     { x: divergenceX, y: divergenceY }, // Divergence point (middle of Closed Beta)
-                    { x: 550, y: axisOriginY - 100 }, // End of Closed Beta
-                    { x: 650, y: axisOriginY - 130 }, // Open Beta
-                    { x: 900, y: axisOriginY - 150 }, // GA
-                    { x: 1300, y: axisOriginY - 170 }  // End of Exploration column
+                    { x: chartEndX, y: axisOriginY - 170 }  // End of Exploration column - straight line trending up
                 ],
                 paid: [
                     { x: divergenceX, y: divergenceY }, // Divergence point (middle of Closed Beta)
-                    { x: 550, y: axisOriginY - 200 }, // End of Closed Beta (higher value, but lower than before)
-                    { x: 650, y: axisOriginY - 250 }, // Open Beta (higher value, but lower than before)
-                    { x: 900, y: axisOriginY - 300 }, // GA (much higher value, but lower than before)
-                    { x: 1300, y: axisOriginY - 350 }  // End of Exploration column
+                    { x: chartEndX, y: axisOriginY - 350 }  // End of Exploration column - straight line trending up more
                 ]
             };
         };
@@ -957,21 +948,21 @@
             // Unified line (from origin through Alpha and into Closed Beta, then diverges)
             const unifiedPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             unifiedPath.classList.add('value-line', 'line-unified');
-            const unifiedPathData = `M ${lineData.unified[0].x} ${lineData.unified[0].y} L ${lineData.unified[1].x} ${lineData.unified[1].y} L ${lineData.unified[2].x} ${lineData.unified[2].y} L ${lineData.unified[3].x} ${lineData.unified[3].y} L ${lineData.unified[4].x} ${lineData.unified[4].y} L ${lineData.unified[5].x} ${lineData.unified[5].y}`;
+            const unifiedPathData = `M ${lineData.unified[0].x} ${lineData.unified[0].y} L ${lineData.unified[1].x} ${lineData.unified[1].y}`;
             unifiedPath.setAttribute('d', unifiedPathData);
             linesSvg.appendChild(unifiedPath);
 
             // Free line (from divergence point at start of Closed Beta)
             const freePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             freePath.classList.add('value-line', 'line-free');
-            const freePathData = `M ${lineData.free[0].x} ${lineData.free[0].y} L ${lineData.free[1].x} ${lineData.free[1].y} L ${lineData.free[2].x} ${lineData.free[2].y} L ${lineData.free[3].x} ${lineData.free[3].y} L ${lineData.free[4].x} ${lineData.free[4].y}`;
+            const freePathData = `M ${lineData.free[0].x} ${lineData.free[0].y} L ${lineData.free[1].x} ${lineData.free[1].y}`;
             freePath.setAttribute('d', freePathData);
             linesSvg.appendChild(freePath);
 
             // Paid line (from divergence point at start of Closed Beta)
             const paidPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             paidPath.classList.add('value-line', 'line-paid');
-            const paidPathData = `M ${lineData.paid[0].x} ${lineData.paid[0].y} L ${lineData.paid[1].x} ${lineData.paid[1].y} L ${lineData.paid[2].x} ${lineData.paid[2].y} L ${lineData.paid[3].x} ${lineData.paid[3].y} L ${lineData.paid[4].x} ${lineData.paid[4].y}`;
+            const paidPathData = `M ${lineData.paid[0].x} ${lineData.paid[0].y} L ${lineData.paid[1].x} ${lineData.paid[1].y}`;
             paidPath.setAttribute('d', paidPathData);
             linesSvg.appendChild(paidPath);
 
