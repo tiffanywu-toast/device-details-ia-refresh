@@ -193,6 +193,19 @@
             stroke: #252525;
         }
 
+        .area-chart {
+            stroke: none;
+            z-index: 1;
+        }
+
+        .area-free {
+            fill: url(#gradientFree);
+        }
+
+        .area-paid {
+            fill: url(#gradientPaid);
+        }
+
         .axis-label {
             font-family: 'Source Sans Pro', sans-serif;
             font-size: 18px;
@@ -520,7 +533,19 @@
                 </div>
                 <!-- Foreground layer: Lines and axes -->
                 <svg id="chartLines" class="chart-lines" viewBox="0 0 1500 600" preserveAspectRatio="xMidYMid meet">
-                    <!-- Lines and axes will be drawn here -->
+                    <defs>
+                        <!-- Gradient for Free area (30% opacity) -->
+                        <linearGradient id="gradientFree" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#5C69C3;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#5C69C3;stop-opacity:0.3" />
+                        </linearGradient>
+                        <!-- Gradient for Paid area (30% opacity) -->
+                        <linearGradient id="gradientPaid" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#002180;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#002180;stop-opacity:0.3" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Area charts and lines will be drawn here -->
                 </svg>
                 <div class="legend">
                     <div class="legend-item">
@@ -891,6 +916,43 @@
 
             // Get line data based on axis origin
             const lineData = getLineData(axisOriginY);
+            const chartEndX = chartWidth + xAxisExtension;
+            
+            // Create Free area (from x-axis to Free line)
+            // Path: Start at origin, follow unified line until divergence, then follow free line, then back along x-axis
+            const freeAreaPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            freeAreaPath.classList.add('area-chart', 'area-free');
+            let freeAreaPathData = `M ${lineData.unified[0].x} ${axisOriginY}`; // Start at origin on x-axis
+            // Follow unified line (skip first point as it's the origin)
+            for (let i = 1; i < lineData.unified.length; i++) {
+                freeAreaPathData += ` L ${lineData.unified[i].x} ${lineData.unified[i].y}`;
+            }
+            // Follow free line (skip first point as it's the divergence point, already included)
+            for (let i = 1; i < lineData.free.length; i++) {
+                freeAreaPathData += ` L ${lineData.free[i].x} ${lineData.free[i].y}`;
+            }
+            // Close back to x-axis
+            const freeEndX = lineData.free[lineData.free.length - 1].x;
+            freeAreaPathData += ` L ${freeEndX} ${axisOriginY} Z`;
+            freeAreaPath.setAttribute('d', freeAreaPathData);
+            linesSvg.appendChild(freeAreaPath);
+
+            // Create Paid area (from Free line to Paid line)
+            // Path: Start at divergence point on free line, follow paid line, then back along free line
+            const paidAreaPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            paidAreaPath.classList.add('area-chart', 'area-paid');
+            let paidAreaPathData = `M ${lineData.free[0].x} ${lineData.free[0].y}`; // Start at divergence point
+            // Follow paid line
+            for (let i = 1; i < lineData.paid.length; i++) {
+                paidAreaPathData += ` L ${lineData.paid[i].x} ${lineData.paid[i].y}`;
+            }
+            // Go back along free line (in reverse)
+            for (let i = lineData.free.length - 1; i >= 0; i--) {
+                paidAreaPathData += ` L ${lineData.free[i].x} ${lineData.free[i].y}`;
+            }
+            paidAreaPathData += ` Z`; // Close the path
+            paidAreaPath.setAttribute('d', paidAreaPathData);
+            linesSvg.appendChild(paidAreaPath);
             
             // Unified line (from origin through Alpha and into Closed Beta, then diverges)
             const unifiedPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
