@@ -106,6 +106,20 @@
             z-index: 1;
         }
 
+        .feature-overlays-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .feature-overlays-container .feature-overlay {
+            pointer-events: auto;
+        }
+
         .phase-column {
             position: absolute;
             cursor: pointer;
@@ -485,7 +499,7 @@
             gap: 12px;
             pointer-events: auto;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            z-index: 3;
+            z-index: 10;
         }
 
         .feature-overlay-icon {
@@ -527,9 +541,13 @@
             <h1>Device Management Product Evolution</h1>
             <button class="foundation-toggle" id="foundationToggle">Show key features</button>
             <div class="chart-wrapper">
-                <!-- Background layer: Phase columns and feature overlays -->
+                <!-- Background layer: Phase columns -->
                 <div class="phase-columns-container" id="phaseColumnsContainer">
-                    <!-- Phase columns and feature chips will be added here -->
+                    <!-- Phase columns will be added here -->
+                </div>
+                <!-- Feature overlays layer (on top of chart) -->
+                <div class="feature-overlays-container" id="featureOverlaysContainer">
+                    <!-- Feature chips will be added here -->
                 </div>
                 <!-- Foreground layer: Lines and axes -->
                 <svg id="chartLines" class="chart-lines" viewBox="0 0 1500 600" preserveAspectRatio="xMidYMid meet">
@@ -1185,8 +1203,9 @@
         ];
 
         function createFeatureOverlays() {
+            const featureOverlaysContainer = document.getElementById('featureOverlaysContainer');
             // Remove existing overlay elements (they have class 'feature-overlay')
-            const existingOverlays = phaseColumnsContainer.querySelectorAll('.feature-overlay');
+            const existingOverlays = featureOverlaysContainer.querySelectorAll('.feature-overlay');
             existingOverlays.forEach(overlay => overlay.remove());
 
             const chartHeight = 600;
@@ -1264,25 +1283,26 @@
 
                 overlayEl.appendChild(iconEl);
                 overlayEl.appendChild(contentEl);
-                phaseColumnsContainer.appendChild(overlayEl);
+                featureOverlaysContainer.appendChild(overlayEl);
             });
         }
 
         foundationToggle.addEventListener('click', () => {
             overlaysVisible = !overlaysVisible;
             
+            const featureOverlaysContainer = document.getElementById('featureOverlaysContainer');
             if (overlaysVisible) {
                 foundationToggle.textContent = 'Hide key features';
                 foundationToggle.classList.add('active');
                 createFeatureOverlays();
                 // Show all feature overlays
-                const overlays = phaseColumnsContainer.querySelectorAll('.feature-overlay');
+                const overlays = featureOverlaysContainer.querySelectorAll('.feature-overlay');
                 overlays.forEach(overlay => overlay.style.display = 'flex');
             } else {
                 foundationToggle.textContent = 'Show key features';
                 foundationToggle.classList.remove('active');
                 // Hide all feature overlays
-                const overlays = phaseColumnsContainer.querySelectorAll('.feature-overlay');
+                const overlays = featureOverlaysContainer.querySelectorAll('.feature-overlay');
                 overlays.forEach(overlay => overlay.style.display = 'none');
             }
         });
