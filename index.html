@@ -174,7 +174,6 @@
             fill: none;
             stroke-width: 3;
             transition: stroke-width 0.2s ease;
-            z-index: 10;
         }
 
         .value-line:hover {
@@ -195,15 +194,16 @@
 
         .area-chart {
             stroke: none;
-            z-index: 1;
         }
 
         .area-free {
-            fill: url(#gradientFree);
+            fill: #5C69C3;
+            fill-opacity: 0.3;
         }
 
         .area-paid {
-            fill: url(#gradientPaid);
+            fill: #002180;
+            fill-opacity: 0.3;
         }
 
         .axis-label {
@@ -931,9 +931,9 @@
             for (let i = 1; i < lineData.free.length; i++) {
                 freeAreaPathData += ` L ${lineData.free[i].x} ${lineData.free[i].y}`;
             }
-            // Close back to x-axis
-            const freeEndX = lineData.free[lineData.free.length - 1].x;
-            freeAreaPathData += ` L ${freeEndX} ${axisOriginY} Z`;
+            // Close back to x-axis and then to origin
+            const freeAreaEndX = lineData.free[lineData.free.length - 1].x;
+            freeAreaPathData += ` L ${freeAreaEndX} ${axisOriginY} L ${lineData.unified[0].x} ${axisOriginY} Z`;
             freeAreaPath.setAttribute('d', freeAreaPathData);
             linesSvg.appendChild(freeAreaPath);
 
