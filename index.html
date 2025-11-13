@@ -133,7 +133,7 @@
         }
 
         .phase-header {
-            position: absolute;
+            position: relative;
             background-color: var(--info-0);
             border: 1px solid var(--gray-50);
             border-radius: 4px;
@@ -854,6 +854,22 @@
                 header.style.width = '100%';
                 header.style.height = `${(phaseHeaderHeight / (phaseHeight - columnBottomPadding)) * 100}%`;
 
+                // Phase title (inside header)
+                const title = document.createElement('div');
+                title.classList.add('phase-title');
+                title.style.top = '20%'; // Position relative to header
+                title.textContent = phase.title;
+                header.appendChild(title);
+
+                // Phase subtitle (inside header, only if it exists)
+                if (phase.subtitle) {
+                    const subtitle = document.createElement('div');
+                    subtitle.classList.add('phase-subtitle');
+                    subtitle.style.top = '50%'; // Position relative to header, below title
+                    subtitle.textContent = phase.subtitle;
+                    header.appendChild(subtitle);
+                }
+
                 // Phase body (with 16px padding from x-axis)
                 const body = document.createElement('div');
                 body.classList.add('phase-body');
@@ -861,21 +877,6 @@
                 body.style.top = `${(phaseHeaderHeight / (phaseHeight - columnBottomPadding)) * 100}%`;
                 body.style.width = '100%';
                 body.style.height = `${((phaseHeight - phaseHeaderHeight - columnBottomPadding) / (phaseHeight - columnBottomPadding)) * 100}%`;
-
-                // Phase title
-                const title = document.createElement('div');
-                title.classList.add('phase-title');
-                title.style.top = `${(35 / (phaseHeight - columnBottomPadding)) * 100}%`;
-                title.textContent = phase.title;
-
-                // Phase subtitle (only if it exists)
-                if (phase.subtitle) {
-                    const subtitle = document.createElement('div');
-                    subtitle.classList.add('phase-subtitle');
-                    subtitle.style.top = `${(55 / (phaseHeight - columnBottomPadding)) * 100}%`;
-                    subtitle.textContent = phase.subtitle;
-                    column.appendChild(subtitle);
-                }
 
                 // Phase note (if exists)
                 if (phase.note) {
@@ -898,7 +899,6 @@
 
                 column.appendChild(header);
                 column.appendChild(body);
-                column.appendChild(title);
 
                 phaseColumnsContainer.appendChild(column);
             });
