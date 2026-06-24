@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/toast-buffet-design-system-334be499-93bf-441d-b253-6c3d520a351d/colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #F0F0F2; }
+  .ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; display: inline-flex; align-items: center; justify-content: center; user-select: none; -webkit-font-smoothing: antialiased; }
+  .ms.fill { font-variation-settings: "FILL" 1; }
+  .dh-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+  .dh-scroll::-webkit-scrollbar-thumb { background: #d7d7da; border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+  .dh-link:hover { text-decoration: underline; }
+  .dh-row:hover { background: #FAFAFA !important; }
+  .dh-navitem:hover { background: #ECECEF; }
+  @keyframes dh-spin { to { transform: rotate(360deg); } }
+</style>
+</helmet>
+<div style="display:flex; height:100vh; width:100%; font-family:'Source Sans 3', sans-serif; color:#252525; overflow:hidden;">
+
+  <!-- Left icon rail -->
+  <nav style="width:64px; flex:none; background:#FFFFFF; border-right:1px solid rgba(0,0,0,0.08); display:flex; flex-direction:column; align-items:center; overflow:hidden;">
+    <a href="#" style="width:64px; height:64px; flex:none; background:#FF4C00; display:flex; align-items:center; justify-content:center; text-decoration:none;">
+      <span class="ms" style="font-size:30px; color:#fff;">bakery_dining</span>
+    </a>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 0; flex:1;">
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">home</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">monitoring</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">group</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">payments</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">restaurant_menu</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">storefront</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">room_service</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">receipt_long</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">favorite</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">qr_code_scanner</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">account_balance</span>
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">hub</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 0;">
+      <span class="ms" style="font-size:24px; width:40px; height:40px; color:#666;">settings</span>
+      <span class="ms fill" style="font-size:24px; width:40px; height:40px; color:#C12700; background:#FFE6E9; border-radius:8px;">devices</span>
+    </div>
+  </nav>
+
+  <!-- Main column -->
+  <div style="flex:1; min-width:0; display:flex; flex-direction:column; background:#F0F0F2;">
+
+    <!-- Top nav -->
+    <header style="height:64px; flex:none; background:#FFFFFF; border-bottom:1px solid rgba(0,0,0,0.08); display:flex; align-items:center; gap:16px; padding:0 24px;">
+      <span class="ms" style="font-size:24px; color:#252525;">menu</span>
+      <button style="display:flex; align-items:center; gap:8px; height:40px; padding:0 14px; border:1px solid #E5E5E5; border-radius:8px; background:#fff; font-family:inherit; font-size:15px; color:#252525; cursor:pointer;">
+        <span class="ms" style="font-size:20px; color:#666;">location_on</span>
+        Toasted Bites — 0345 — Backhouse
+        <span class="ms" style="font-size:20px; color:#666;">expand_more</span>
+      </button>
+      <div style="flex:1; max-width:720px; display:flex; align-items:center; gap:10px; height:40px; padding:0 14px; border:1px solid #E5E5E5; border-radius:8px; color:#A9A9A9;">
+        <span class="ms" style="font-size:20px;">search</span>
+        <span style="font-size:15px;">Find employees, menu items, settings, and more.</span>
+      </div>
+      <div style="flex:1;"></div>
+      <div style="display:flex; align-items:center; gap:6px; color:#252525; font-size:15px;"><span class="ms" style="font-size:22px;">shopping_cart</span>Shop</div>
+      <div style="display:flex; align-items:center; gap:6px; color:#252525; font-size:15px;"><span class="ms" style="font-size:24px; color:#666;">account_circle</span>Jordan</div>
+      <span class="ms" style="font-size:24px; color:#666;">checklist</span>
+      <div style="display:flex; align-items:center; gap:6px; color:#252525; font-size:15px;"><span class="ms" style="font-size:22px; color:#666;">help</span>Help</div>
+    </header>
+
+    <!-- Scroll area -->
+    <div class="dh-scroll" ref="{{ scrollRef }}" onScroll="{{ onScroll }}" style="flex:1; min-height:0; overflow-y:auto; overflow-x:hidden;">
+
+      <!-- ============ TABLE VIEW ============ -->
+      <sc-if value="{{ isTable }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:32px 40px 64px;">
+        <!-- Title row -->
+        <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:20px;">
+          <h1 style="font-family:var(--font-display); font-size:50px; font-weight:600; line-height:1; margin:0; color:#252525;">Device hub</h1>
+          <span class="ms" style="font-size:20px; color:#5069C3; margin-top:6px;">info</span>
+          <div style="flex:1;"></div>
+          <div style="text-align:right; padding-top:8px;">
+            <span style="font-size:12px; color:#666; letter-spacing:0.4px;">Data as of: 4:30:12 PM, 01/16/2025 EST</span>
+          </div>
+          <button style="width:40px; height:40px; flex:none; border:2px solid #5069C3; border-radius:8px; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#5069C3;">
+            <span class="ms" style="font-size:22px;">refresh</span>
+          </button>
+        </div>
+
+        <!-- Network status row -->
+        <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-bottom:14px;">
+          <span style="font-size:16px; color:#252525;">Toast managed network</span>
+          <span style="font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#2E7D12; background:#E8F7D4; border-radius:4px; padding:3px 9px;">Online</span>
+        </div>
+
+        <!-- Filter toolbar -->
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+          <button style="display:flex; align-items:center; gap:10px; height:48px; padding:0 16px; border:1px solid #C0C0C0; border-radius:8px; background:#fff; cursor:pointer; font-family:inherit; text-align:left;">
+            <span class="ms" style="font-size:22px; color:#666;">location_on</span>
+            <span style="display:flex; flex-direction:column; line-height:1.25;">
+              <span style="font-size:15px; font-weight:600; color:#252525;">Toasted Bites Backhouse</span>
+              <span style="font-size:12px; color:#666;">333 Summer St, Boston, MA 02210</span>
+            </span>
+            <span class="ms" style="font-size:22px; color:#666; margin-left:6px;">expand_more</span>
+          </button>
+          <button style="display:flex; align-items:center; justify-content:space-between; gap:24px; height:48px; padding:0 16px; min-width:190px; border:1px solid #C0C0C0; border-radius:8px; background:#fff; cursor:pointer; font-family:inherit; font-size:15px; color:#666;">Device type<span class="ms" style="font-size:22px;">expand_more</span></button>
+          <button style="display:flex; align-items:center; justify-content:space-between; gap:24px; height:48px; padding:0 16px; min-width:190px; border:1px solid #C0C0C0; border-radius:8px; background:#fff; cursor:pointer; font-family:inherit; font-size:15px; color:#666;">Status<span class="ms" style="font-size:22px;">expand_more</span></button>
+          <button style="display:flex; align-items:center; gap:8px; height:48px; padding:0 12px; border:none; background:transparent; cursor:pointer; font-family:inherit; font-size:15px; font-weight:600; color:#2B4FB9;"><span class="ms" style="font-size:22px;">tune</span>All filters</button>
+          <div style="flex:1;"></div>
+          <div style="display:flex; align-items:center; gap:10px; height:48px; width:280px; padding:0 14px; border:1px solid #C0C0C0; border-radius:8px; background:#fff; color:#A9A9A9;">
+            <span class="ms" style="font-size:22px;">search</span><span style="font-size:15px;">Find device</span>
+          </div>
+          <div style="display:flex; height:48px; border:1px solid #C0C0C0; border-radius:8px; overflow:hidden;">
+            <span class="ms" style="font-size:22px; width:48px; display:flex; align-items:center; justify-content:center; color:#666;">grid_view</span>
+            <span class="ms" style="font-size:22px; width:48px; display:flex; align-items:center; justify-content:center; color:#252525; background:#F0F0F0; border-left:1px solid #E5E5E5;">view_list</span>
+          </div>
+        </div>
+
+        <!-- Table card -->
+        <div style="background:#fff; border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06); overflow:hidden;">
+          <!-- card toolbar -->
+          <div style="display:flex; justify-content:flex-end; align-items:center; gap:28px; padding:16px 24px;">
+            <button style="display:flex; align-items:center; gap:8px; border:none; background:none; cursor:pointer; font-family:inherit; font-size:15px; font-weight:600; color:#2B4FB9;"><span class="ms" style="font-size:20px;">ios_share</span>Export</button>
+            <button style="display:flex; align-items:center; gap:8px; border:none; background:none; cursor:pointer; font-family:inherit; font-size:15px; font-weight:600; color:#2B4FB9;"><span class="ms" style="font-size:20px;">settings</span>Columns</button>
+          </div>
+          <!-- header row -->
+          <div style="display:flex; align-items:center; padding:0 24px 0 0; border-top:1px solid #E5E5E5; border-bottom:1px solid #E5E5E5; background:#fff; height:56px; font-size:16px; font-weight:600; color:#252525;">
+            <div style="width:48px; flex:none;"></div>
+            <div style="flex:1; min-width:260px; display:flex; align-items:center; gap:6px;">Device name <span class="ms" style="font-size:18px; color:#A9A9A9;">arrow_upward</span></div>
+            <div style="width:150px; flex:none; display:flex; align-items:center; gap:6px;">Device status <span class="ms" style="font-size:18px; color:#A9A9A9;">arrow_upward</span></div>
+            <div style="width:96px; flex:none; display:flex; align-items:center; gap:6px;">Alerts <span class="ms" style="font-size:18px; color:#A9A9A9;">arrow_upward</span></div>
+            <div style="width:170px; flex:none; display:flex; align-items:center; gap:6px;">Serial number <span class="ms" style="font-size:18px; color:#A9A9A9;">arrow_upward</span></div>
+            <div style="width:130px; flex:none; display:flex; align-items:center; gap:6px;">Last seen <span class="ms" style="font-size:18px; color:#A9A9A9;">arrow_upward</span></div>
+            <div style="width:190px; flex:none; display:flex; align-items:center; gap:6px;">Enabled connections <span class="ms" style="font-size:18px; color:#A9A9A9;">arrow_upward</span></div>
+            <div style="width:150px; flex:none; display:flex; align-items:center; gap:6px;">IP address <span class="ms" style="font-size:18px; color:#A9A9A9;">arrow_upward</span></div>
+            <div style="width:80px; flex:none; display:flex; align-items:center; gap:6px;">Mode <span class="ms" style="font-size:18px; color:#A9A9A9;">arrow_upward</span></div>
+          </div>
+
+          <!-- rows -->
+          <sc-for list="{{ rows }}" as="row" hint-placeholder-count="8">
+            <div class="dh-row" style="display:flex; align-items:center; padding:0 24px 0 0; border-bottom:1px solid #EDEDED; background:{{ row.bg }}; min-height:{{ row.minH }};">
+              <!-- expander / indent -->
+              <div style="width:48px; flex:none; display:flex; align-items:center; justify-content:center; align-self:stretch;">
+                <sc-if value="{{ row.expandable }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ row.onToggle }}" style="border:none; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; color:#252525;">
+                    <span class="ms" style="font-size:24px; transition:transform 150ms; transform:rotate({{ row.caretDeg }});">chevron_right</span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{ row.isAccessory }}" hint-placeholder-val="{{ false }}">
+                  <span class="ms" style="font-size:22px; color:#7A7A7A;">subdirectory_arrow_right</span>
+                </sc-if>
+              </div>
+
+              <!-- device name -->
+              <div style="flex:1; min-width:260px; display:flex; align-items:center; gap:16px; padding:12px 0;">
+                <sc-if value="{{ row.showThumb }}" hint-placeholder-val="{{ true }}">
+                  <div style="width:64px; height:56px; flex:none; border-radius:6px; background:#F7F7F7; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                    <sc-if value="{{ row.hasImg }}" hint-placeholder-val="{{ true }}">
+                      <img src="{{ row.img }}" alt="" style="width:100%; height:100%; object-fit:contain;">
+                    </sc-if>
+                    <sc-if value="{{ row.noImg }}" hint-placeholder-val="{{ false }}">
+                      <span class="ms" style="font-size:28px; color:#C0C0C0;">{{ row.fallbackIcon }}</span>
+                    </sc-if>
+                  </div>
+                </sc-if>
+                <div style="display:flex; flex-direction:column; gap:2px; padding-left:{{ row.namePad }};">
+                  <a href="#" onClick="{{ row.onOpen }}" class="dh-link" style="font-size:16px; font-weight:600; color:#2B4FB9; text-decoration:none; cursor:pointer;">{{ row.name }}</a>
+                  <span style="font-size:14px; color:#666;">{{ row.sub }}</span>
+                </div>
+              </div>
+
+              <!-- status -->
+              <div style="width:150px; flex:none;">
+                <span style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; border-radius:4px; padding:3px 9px; color:{{ row.statusFg }}; background:{{ row.statusBg }};">{{ row.status }}</span>
+              </div>
+
+              <!-- alerts -->
+              <div style="width:96px; flex:none;">
+                <sc-if value="{{ row.alertWarn }}" hint-placeholder-val="{{ false }}">
+                  <span style="display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:600; color:#2B4FB9;">{{ row.alerts }}<span class="ms fill" style="font-size:22px; color:#D40023;">warning</span></span>
+                </sc-if>
+                <sc-if value="{{ row.alertOk }}" hint-placeholder-val="{{ true }}">
+                  <span style="display:inline-flex; align-items:center; gap:6px; font-size:16px; color:#252525;">0<span class="ms" style="font-size:22px; color:#7A7A7A;">check_circle</span></span>
+                </sc-if>
+                <sc-if value="{{ row.alertNone }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size:16px; color:#A9A9A9;">——</span>
+                </sc-if>
+              </div>
+
+              <!-- serial -->
+              <div style="width:170px; flex:none; font-size:16px; color:#252525;">{{ row.serial }}</div>
+
+              <!-- last seen -->
+              <div style="width:130px; flex:none; display:flex; flex-direction:column; line-height:1.3;">
+                <span style="font-size:16px; color:#252525;">{{ row.lastSeenDate }}</span>
+                <span style="font-size:14px; color:#666;">{{ row.lastSeenTime }}</span>
+              </div>
+
+              <!-- connections -->
+              <div style="width:190px; flex:none; display:flex; flex-direction:column; gap:4px;">
+                <sc-for list="{{ row.conns }}" as="c" hint-placeholder-count="2">
+                  <span style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; letter-spacing:0.4px; text-transform:uppercase; color:#252525;"><span class="ms" style="font-size:20px; color:#666;">{{ c.icon }}</span>{{ c.label }}</span>
+                </sc-for>
+                <sc-if value="{{ row.noConns }}" hint-placeholder-val="{{ false }}"><span style="font-size:16px; color:#A9A9A9;">——</span></sc-if>
+              </div>
+
+              <!-- ip -->
+              <div style="width:150px; flex:none; font-size:16px; color:#252525;">{{ row.ip }}</div>
+              <!-- mode -->
+              <div style="width:80px; flex:none; font-size:16px; color:#252525;">{{ row.mode }}</div>
+            </div>
+          </sc-for>
+
+          <!-- pagination -->
+          <div style="display:flex; justify-content:flex-end; align-items:center; gap:14px; padding:18px 24px; font-size:16px; color:#252525;">
+            <span class="ms" style="font-size:22px; color:#A9A9A9;">chevron_left</span>
+            <span style="font-weight:700; color:#252525;">1</span>
+            <span style="color:#2B4FB9; cursor:pointer;">2</span>
+            <span style="color:#2B4FB9; cursor:pointer;">3</span>
+            <span style="color:#2B4FB9; cursor:pointer;">4</span>
+            <span style="color:#2B4FB9; cursor:pointer;">5</span>
+            <span style="color:#A9A9A9;">...</span>
+            <span style="color:#2B4FB9; cursor:pointer;">8</span>
+            <span class="ms" style="font-size:22px; color:#2B4FB9;">chevron_right</span>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ DETAILS VIEW ============ -->
+      <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <!-- page header -->
+        <div style="padding:24px 48px 8px; display:flex; align-items:flex-start; gap:16px;">
+          <button onClick="{{ onBack }}" style="width:40px; height:40px; flex:none; border:none; background:none; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#252525;"><span class="ms" style="font-size:26px;">close</span></button>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:12px; letter-spacing:1.2px; color:#666;">{{ detail.model }}</div>
+            <div style="display:flex; align-items:center; gap:16px; margin-top:2px;">
+              <h1 style="font-family:var(--font-display); font-size:38px; font-weight:600; line-height:42px; margin:0; color:#252525;">{{ detail.name }}</h1>
+              <div style="flex:1;"></div>
+              <span style="font-size:12px; color:#666; letter-spacing:0.4px;">Last updated: 5:40 PM, 01/16/2025 EST</span>
+              <button style="width:40px; height:40px; flex:none; border:2px solid #000; border-radius:8px; background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#000;"><span class="ms" style="font-size:22px;">refresh</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div style="max-width:1120px; margin:0 auto; padding:8px 40px 80px;">
+          <!-- title summary cards -->
+          <div style="display:flex; gap:16px; align-items:stretch; margin-bottom:8px;">
+            <!-- device card -->
+            <div style="flex:1; min-width:0; background:#fff; border-radius:12px; padding:12px; display:flex; align-items:center; gap:24px;">
+              <div style="position:relative; width:120px; height:120px; flex:none; border-radius:6px; background:#F7F7F7; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                <img src="{{ detail.img }}" alt="" style="width:100%; height:100%; object-fit:contain;">
+                <span style="position:absolute; right:4px; bottom:4px; width:14px; height:14px; border-radius:50%; background:#71B314; box-shadow:0 0 0 3px #fff;"></span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
+                <span style="display:flex; align-items:center; gap:8px; font-size:14px; color:#666;"><span class="ms fill" style="font-size:18px; width:24px; height:24px; color:#5069C3; background:#E7EAF6; border-radius:4px;">point_of_sale</span>{{ detail.model }}</span>
+                <span style="font-family:var(--font-display); font-size:22px; font-weight:600; color:#252525;">{{ detail.name }}</span>
+                <div style="display:flex; align-items:center; gap:8px; font-size:14px; color:#666;"><span>Serial number</span><span style="width:1px; height:12px; background:#cdcdcd;"></span><span>{{ detail.serial }}</span></div>
+                <div style="display:flex; align-items:center; gap:16px;">
+                  <span style="font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:#2E7D12; background:#E8F7D4; border-radius:4px; padding:3px 9px;">Online</span>
+                  
+                </div>
+              </div>
+            </div>
+            <!-- connection card -->
+            <div style="width:280px; flex:none; background:#fff; border-radius:12px; padding:12px 16px; display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; align-items:center; gap:8px;"><span style="flex:1; font-size:16px; color:#666;">Connection</span><span class="ms" style="font-size:20px; color:#666;">chevron_right</span></div>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="ms" style="font-size:24px; color:#252525;">lan</span><span style="font-family:var(--font-display); font-size:16px; font-weight:600; color:#252525; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ detail.connName }}</span></div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:14px; color:#666;"><span>IP Address</span><span style="width:1px; height:12px; background:#cdcdcd;"></span><span>{{ detail.ip }}</span></div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:14px; color:#666;"><span>Enabled connections</span><span style="width:1px; height:12px; background:#cdcdcd;"></span><span class="ms" style="font-size:22px; color:#252525;">usb</span><span class="ms" style="font-size:22px; color:#252525;">lan</span></div>
+            </div>
+            <!-- alerts card -->
+            <div style="width:280px; flex:none; background:#fff; border-radius:12px; padding:12px 16px; display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; align-items:center; gap:8px;"><span style="flex:1; font-size:16px; color:#666;">Alerts</span><span class="ms" style="font-size:20px; color:#666;">chevron_right</span></div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="ms fill" style="font-size:22px; width:32px; height:32px; color:#D40023; background:#FFE6E9; border-radius:6px;">warning</span>
+                <span style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:var(--font-display); font-size:26px; font-weight:600; color:#252525;">{{ detail.alertCount }}</span><span style="font-size:14px; font-weight:600; color:#252525;">current issues</span></span>
+              </div>
+              <span style="font-size:13px; color:#666;">Most recent: receipt printer offline</span>
+            </div>
+          </div>
+
+          <!-- tabs -->
+          <div style="position:sticky; top:0; z-index:5; background:#F0F0F2; padding-top:8px; margin:0 -8px;">
+            <div style="display:flex; gap:8px; padding:0 8px; border-bottom:1px solid #D7D7DA;">
+              <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+                <button onClick="{{ tab.onClick }}" style="border:none; background:none; cursor:pointer; font-family:inherit; font-size:16px; font-weight:600; padding:14px 12px; color:{{ tab.color }}; border-bottom:3px solid {{ tab.border }}; margin-bottom:-1px;">{{ tab.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- content: nav + sections -->
+          <div style="display:flex; gap:40px; align-items:flex-start; padding-top:24px;">
+            <!-- anchor nav -->
+            <div style="width:212px; flex:none; position:sticky; top:72px; display:flex; flex-direction:column; gap:8px;">
+              <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="3">
+                <div style="display:flex; flex-direction:column;">
+                  <sc-if value="{{ g.hasCat }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:13px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#C2410C; padding:14px 12px 10px;">{{ g.cat }}</div>
+                  </sc-if>
+                  <div style="display:flex; flex-direction:column; gap:2px; border-left:2px solid {{ g.barColor }};">
+                    <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+                      <button class="dh-navitem" onClick="{{ n.onClick }}" style="text-align: left; border: none; cursor: pointer; font-family: inherit; font-size: 16px; padding: 9px 12px; border-radius: 0px; border-left: 3px solid {{ n.bar }}; margin-left: -2px; background: {{ n.bg }}; color: {{ n.color }}; font-weight: {{ n.weight }}">{{ n.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <!-- sections -->
+            <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:24px;">
+              <sc-for list="{{ sections }}" as="s" hint-placeholder-count="3">
+                <div data-section="{{ s.domId }}" id="{{ s.domId }}" style="scroll-margin-top:80px;">
+                  <sc-if value="{{ s.hasGroupTitle }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin:8px 0 12px;">
+                      <h2 style="font-family:var(--font-display); font-size:22px; font-weight:600; color:#252525; margin:0;">{{ s.groupTitle }}</h2>
+                      <sc-if value="{{ s.hasGroupSub }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px; color:#666; margin-top:2px;">{{ s.groupSub }}</div></sc-if>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ s.plainCard }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:28px 40px 36px;">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:24px;">
+                      <h3 style="font-family:var(--font-body); font-size:18px; font-weight:600; color:#252525; margin:0;">{{ s.title }}</h3>
+                      <sc-if value="{{ s.hasHeaderBadge }}" hint-placeholder-val="{{ false }}">
+                        <span style="font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; border-radius:4px; padding:3px 9px; color:{{ s.headerBadgeFg }}; background:{{ s.headerBadgeBg }};">{{ s.headerBadge }}</span>
+                      </sc-if>
+                      <div style="flex:1;"></div>
+                      <sc-if value="{{ s.hasAction }}" hint-placeholder-val="{{ false }}">
+                        <button style="border:none; background:none; cursor:pointer; font-family:inherit; font-size:15px; font-weight:600; color:#2B4FB9; display:flex; align-items:center; gap:6px;">{{ s.actionLabel }}<span class="ms" style="font-size:18px;">{{ s.actionIcon }}</span></button>
+                      </sc-if>
+                    </div>
+
+                    <!-- KV grid -->
+                    <sc-if value="{{ s.isKv }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex; flex-wrap:wrap; gap:24px 16px;">
+                        <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="4">
+                          <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                            <span style="font-size:16px; font-weight:600; color:#252525;">{{ r.label }}</span>
+                            <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}">
+                              <span style="align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; border-radius:4px; padding:3px 9px; color:{{ r.badgeFg }}; background:{{ r.badgeBg }};">{{ r.value }}</span>
+                            </sc-if>
+                            <sc-if value="{{ r.plain }}" hint-placeholder-val="{{ true }}">
+                              <span style="font-size:16px; color:#474747;">{{ r.value }}</span>
+                            </sc-if>
+                            <sc-if value="{{ r.hasLink }}" hint-placeholder-val="{{ false }}">
+                              <a href="#" onClick="{{ r.onLink }}" class="dh-link" style="align-self:flex-start; margin-top:2px; font-size:16px; font-weight:700; color:#2B4FB9; text-decoration:none;">{{ r.link }}</a>
+                            </sc-if>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+
+                    <!-- metrics -->
+                    <sc-if value="{{ s.isMetrics }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex; flex-wrap:wrap; gap:16px;">
+                        <sc-for list="{{ s.metrics }}" as="m" hint-placeholder-count="4">
+                          <div style="flex:1; min-width:140px; border:1px solid #E5E5E5; border-radius:8px; padding:16px;">
+                            <div style="display:flex; align-items:center; gap:8px; font-size:14px; color:#666; margin-bottom:8px;"><span class="ms" style="font-size:20px; color:#7A7A7A;">{{ m.icon }}</span>{{ m.label }}</div>
+                            <div style="font-family:var(--font-display); font-size:26px; font-weight:600; color:#252525;">{{ m.value }}</div>
+                            <div style="font-size:13px; color:#7A7A7A;">{{ m.sub }}</div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+
+                    <!-- issues -->
+                    <sc-if value="{{ s.isIssues }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex; flex-direction:column;">
+                        <sc-for list="{{ s.issues }}" as="iss" hint-placeholder-count="2">
+                          <div style="display:flex; gap:12px; padding:14px 0; border-top:1px solid #EDEDED;">
+                            <span class="ms fill" style="font-size:24px; color:{{ iss.color }};">{{ iss.icon }}</span>
+                            <div style="flex:1;">
+                              <div style="font-size:16px; font-weight:600; color:#252525;">{{ iss.title }}</div>
+                              <div style="font-size:14px; color:#666;">{{ iss.desc }}</div>
+                            </div>
+                            <span style="font-size:13px; color:#7A7A7A; white-space:nowrap;">{{ iss.time }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+
+                    <!-- table (apps / accessories) -->
+                    <sc-if value="{{ s.isTable }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="display:flex; align-items:center; padding:0 0 10px; border-bottom:1px solid #E5E5E5; font-size:14px; font-weight:600; color:#666;">
+                          <div style="flex:1;">{{ s.col1 }}</div>
+                          <div style="width:160px; flex:none;">{{ s.col2 }}</div>
+                          <div style="width:140px; flex:none;">{{ s.col3 }}</div>
+                        </div>
+                        <sc-for list="{{ s.trows }}" as="t" hint-placeholder-count="4">
+                          <div style="display:flex; align-items:center; padding:14px 0; border-bottom:1px solid #EDEDED;">
+                            <div style="flex:1; display:flex; align-items:center; gap:10px;"><span class="ms" style="font-size:22px; color:#7A7A7A;">{{ t.icon }}</span><span style="font-size:16px; color:#252525;">{{ t.name }}</span></div>
+                            <div style="width:160px; flex:none; font-size:16px; color:#474747;">{{ t.col2 }}</div>
+                            <div style="width:140px; flex:none;"><span style="font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; border-radius:4px; padding:3px 9px; color:{{ t.badgeFg }}; background:{{ t.badgeBg }};">{{ t.status }}</span></div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+
+                    <!-- compliance -->
+                    <sc-if value="{{ s.isCompliance }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="display:flex; gap:16px; margin-bottom:28px;">
+                          <sc-for list="{{ s.statuses }}" as="st" hint-placeholder-count="2">
+                            <div style="min-width:240px; border:1px solid #E5E5E5; border-radius:8px; padding:18px 20px; display:flex; flex-direction:column; gap:14px;">
+                              <span style="font-size:16px; color:#666;">{{ st.label }}</span>
+                              <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#252525; border:1px solid #DADADA; background:#FAFAFA; border-radius:999px; padding:5px 12px;"><span style="width:8px; height:8px; border-radius:50%; background:{{ st.dot }};"></span>{{ st.text }}</span>
+                            </div>
+                          </sc-for>
+                        </div>
+                        <div style="display:flex; flex-direction:column;">
+                          <span style="font-size:16px; color:#666; padding-bottom:14px; border-bottom:1px solid #E5E5E5;">{{ s.reasonLabel }}</span>
+                          <span style="font-size:16px; color:#252525; padding:16px 0 14px; border-bottom:1px solid #E5E5E5;">Tamper Detected<br></span>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <!-- subscriptions -->
+                    <sc-if value="{{ s.isSubscriptions }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="font-size:18px; font-weight:700; color:#252525; margin-bottom:8px;">{{ s.subTitle }}</div>
+                        <div style="font-size:16px; color:#666; margin-bottom:28px; max-width:780px; line-height:1.5;">{{ s.subDesc }}</div>
+                        <div style="display:flex; align-items:center; gap:16px;">
+                          <span style="font-size:16px; color:#252525;">{{ s.rowLabel }}</span>
+                          <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; border:1px solid #B6D98F; color:#2B2B2B; background:#E3F2C9; border-radius:999px; padding:4px 12px;">{{ s.rowBadge }}</span>
+                          <div style="flex:1;"></div>
+                          <a href="#" class="dh-link" style="font-size:17px; font-weight:700; color:#2B4FB9; text-decoration:none;">{{ s.linkLabel }}</a>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <!-- receipt printers table -->
+                    <sc-if value="{{ s.isReceiptPrinters }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="display:flex; align-items:center; padding:0 0 12px; border-bottom:1px solid #E5E5E5; font-size:16px; color:#666;">
+                          <div style="width:32px; flex:none;"></div>
+                          <div style="flex:1; min-width:220px;">Name</div>
+                          <div style="width:150px; flex:none;">Device status</div>
+                          <div style="width:90px; flex:none;">Alerts</div>
+                          <div style="width:130px; flex:none;">Last print</div>
+                          <div style="width:150px; flex:none;">IP address</div>
+                        </div>
+                        <sc-for list="{{ s.printers }}" as="p" hint-placeholder-count="2">
+                          <div>
+                            <div style="display:flex; align-items:center; padding:16px 0; border-bottom:1px solid #EDEDED;">
+                              <div style="width:32px; flex:none; display:flex; align-items:center;">
+                                <sc-if value="{{ p.expandable }}" hint-placeholder-val="{{ false }}">
+                                  <button onClick="{{ p.onToggle }}" style="border:none; background:none; cursor:pointer; padding:0; display:flex; align-items:center; color:#252525;"><span class="ms" style="font-size:24px; transition:transform 150ms; transform:rotate({{ p.caretDeg }});">chevron_right</span></button>
+                                </sc-if>
+                              </div>
+                              <div style="flex:1; min-width:220px; display:flex; align-items:center; gap:16px;">
+                                <div style="width:80px; height:60px; flex:none; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                  <img src="{{ p.img }}" alt="" style="max-width:100%; max-height:100%; object-fit:contain;">
+                                </div>
+                                <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">
+                                  <a href="#" class="dh-link" style="font-size:17px; font-weight:600; color:#2B4FB9; text-decoration:none;">{{ p.name }}</a>
+                                  <span style="font-size:15px; color:#666;">{{ p.sub }}</span>
+                                  <sc-if value="{{ p.hasTag }}" hint-placeholder-val="{{ false }}">
+                                    <span style="margin-top:3px; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; border-radius:5px; padding:4px 10px; color:{{ p.tagFg }}; background:{{ p.tagBg }};">{{ p.tag }}</span>
+                                  </sc-if>
+                                </div>
+                              </div>
+                              <div style="width:150px; flex:none; display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                                <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; border-radius:999px; padding:5px 14px; color:{{ p.statusFg }}; background:{{ p.statusBg }};">{{ p.status }}</span>
+                                <sc-if value="{{ p.hasConn }}" hint-placeholder-val="{{ false }}">
+                                  <span style="display:inline-flex; align-items:center; gap:6px; font-size:15px; color:#666;"><span class="ms" style="font-size:18px; color:#7A7A7A;">cable</span>{{ p.conn }}</span>
+                                </sc-if>
+                              </div>
+                              <div style="width:90px; flex:none; display:flex; align-items:center; gap:8px;">
+                                <span style="font-size:17px; font-weight:600; color:#2B4FB9;">{{ p.alerts }}</span>
+                                <span class="ms" style="font-size:22px; color:#1F8A3B;">check_circle</span>
+                              </div>
+                              <div style="width:130px; flex:none; display:flex; flex-direction:column; line-height:1.3;">
+                                <span style="font-size:16px; color:#252525;">{{ p.lastPrintDate }}</span>
+                                <span style="font-size:14px; color:#666;">{{ p.lastPrintTime }}</span>
+                              </div>
+                              <div style="width:150px; flex:none; font-size:16px; color:#252525;">{{ p.ip }}</div>
+                            </div>
+                            <sc-if value="{{ p.showChildren }}" hint-placeholder-val="{{ false }}">
+                              <sc-for list="{{ p.children }}" as="c" hint-placeholder-count="1">
+                                <div style="display:flex; align-items:center; padding:14px 0; border-bottom:1px solid #EDEDED; background:#F5F5F6; margin:0 -40px; padding-left:40px; padding-right:40px;">
+                                  <div style="width:32px; flex:none; display:flex; align-items:center; justify-content:center; color:#5A5A5A;"><span class="ms" style="font-size:22px;">subdirectory_arrow_right</span></div>
+                                  <div style="flex:1; min-width:220px; display:flex; align-items:center; gap:16px;">
+                                    <div style="width:80px; flex:none;"></div>
+                                    <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">
+                                      <a href="#" class="dh-link" style="font-size:17px; font-weight:600; color:#2B4FB9; text-decoration:none;">{{ c.name }}</a>
+                                      <span style="font-size:15px; color:#666;">{{ c.sub }}</span>
+                                    </div>
+                                  </div>
+                                  <div style="width:150px; flex:none;">
+                                    <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; border-radius:999px; padding:5px 14px; color:{{ c.statusFg }}; background:{{ c.statusBg }};">{{ c.status }}</span>
+                                  </div>
+                                  <div style="width:90px; flex:none; display:flex; align-items:center; gap:8px;">
+                                    <span style="font-size:17px; font-weight:600; color:#2B4FB9;">{{ c.alerts }}</span>
+                                    <span class="ms" style="font-size:22px; color:#1F8A3B;">check_circle</span>
+                                  </div>
+                                  <div style="width:130px; flex:none;"></div>
+                                  <div style="width:150px; flex:none;"></div>
+                                </div>
+                              </sc-for>
+                            </sc-if>
+                          </div>
+                        </sc-for>
+                        <div style="margin-top:32px;">
+                          <h4 style="font-family:var(--font-body); font-size:18px; font-weight:700; color:#252525; margin:0 0 16px;">Related settings</h4>
+                          <a href="#" class="dh-link" style="display:inline-flex; align-items:center; gap:10px; font-size:17px; font-weight:600; color:#2B4FB9; text-decoration:none;"><span class="ms" style="font-size:22px;">settings</span>Guest receipt setup</a>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <!-- accessories table -->
+                    <sc-if value="{{ s.isAccessories }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="display:flex; align-items:center; padding:0 0 12px; border-bottom:1px solid #E5E5E5; font-size:16px; color:#666;">
+                          <div style="flex:1; min-width:240px;">Name</div>
+                          <div style="width:170px; flex:none;">Connection</div>
+                          <div style="width:160px; flex:none;">Serial number</div>
+                          <div style="width:130px; flex:none;">Last used</div>
+                        </div>
+                        <sc-for list="{{ s.items }}" as="a" hint-placeholder-count="4">
+                          <div style="display:flex; align-items:center; padding:16px 0; border-bottom:1px solid #EDEDED;">
+                            <div style="flex:1; min-width:240px; display:flex; align-items:center; gap:16px;">
+                              <div style="width:72px; height:60px; flex:none; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                <sc-if value="{{ a.hasImg }}" hint-placeholder-val="{{ true }}">
+                                  <img src="{{ a.img }}" alt="" style="max-width:100%; max-height:100%; object-fit:contain;">
+                                </sc-if>
+                                <sc-if value="{{ a.noImg }}" hint-placeholder-val="{{ false }}">
+                                  <span class="ms" style="font-size:32px; color:#9A9A9A;">{{ a.fallbackIcon }}</span>
+                                </sc-if>
+                              </div>
+                              <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">
+                                <a href="#" class="dh-link" style="font-size:17px; font-weight:600; color:#2B4FB9; text-decoration:none;">{{ a.name }}</a>
+                                <span style="font-size:15px; color:#666;">{{ a.sub }}</span>
+                              </div>
+                            </div>
+                            <div style="width:170px; flex:none; display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                              <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; border-radius:999px; padding:5px 14px; color:{{ a.statusFg }}; background:{{ a.statusBg }};">{{ a.status }}</span>
+                              <span style="display:inline-flex; align-items:center; gap:6px; font-size:15px; color:#666;"><span class="ms" style="font-size:18px; color:#7A7A7A;">cable</span>{{ a.conn }}</span>
+                            </div>
+                            <div style="width:160px; flex:none; font-size:16px; color:#252525;">{{ a.serial }}</div>
+                            <div style="width:130px; flex:none; display:flex; flex-direction:column; line-height:1.3;">
+                              <span style="font-size:16px; color:#252525;">{{ a.date }}</span>
+                              <span style="font-size:14px; color:#666;">{{ a.time }}</span>
+                            </div>
+                          </div>
+                        </sc-for>
+                        <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+                          <a href="#" class="dh-link" style="font-size:17px; font-weight:600; color:#2B4FB9; text-decoration:none;">View all</a>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <!-- warranty -->
+                    <sc-if value="{{ s.isWarranty }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; font-size:14px; color:#666; margin-bottom:8px;"><span>{{ s.wStart }}</span><span>{{ s.wEnd }}</span></div>
+                        <div style="height:8px; border-radius:4px; background:#E5E5E5; overflow:hidden; margin-bottom:24px;"><div style="height:100%; width:{{ s.wPct }}; background:#5069C3; border-radius:4px;"></div></div>
+                        <div style="display:flex; flex-wrap:wrap; gap:24px 16px;">
+                          <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="3">
+                            <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                              <span style="font-size:16px; font-weight:600; color:#252525;">{{ r.label }}</span>
+                              <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; border-radius:4px; padding:3px 9px; color:{{ r.badgeFg }}; background:{{ r.badgeBg }};">{{ r.value }}</span></sc-if>
+                              <sc-if value="{{ r.plain }}" hint-placeholder-val="{{ true }}"><span style="font-size:16px; color:#474747;">{{ r.value }}</span></sc-if>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <!-- device summary (image + kv grid + status rows) -->
+                    <sc-if value="{{ s.isDeviceSummary }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="display:flex; gap:36px; align-items:flex-start;">
+                          <div style="position:relative; width:204px; height:204px; flex:none; border-radius:10px; background:#F7F7F7; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                            <img src="{{ s.img }}" alt="" style="width:100%; height:100%; object-fit:contain;">
+                            <span style="position:absolute; right:8px; bottom:8px; width:18px; height:18px; border-radius:50%; background:#71B314; box-shadow:0 0 0 4px #fff;"></span>
+                          </div>
+                          <div style="flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:28px 16px; align-content:flex-start;">
+                            <sc-for list="{{ s.topRows }}" as="r" hint-placeholder-count="5">
+                              <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                                <span style="font-size:16px; font-weight:600; color:#252525;">{{ r.label }}</span>
+                                <span style="font-size:16px; color:#474747;">{{ r.value }}</span>
+                                <sc-if value="{{ r.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px; color:#666;">{{ r.sub }}</span></sc-if>
+                              </div>
+                            </sc-for>
+                          </div>
+                        </div>
+                        <div style="height:1px; background:#E5E5E5; margin:28px 0;"></div>
+                        <div style="display:flex; flex-wrap:wrap; gap:28px 16px;">
+                          <sc-for list="{{ s.midRows }}" as="r" hint-placeholder-count="2">
+                            <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                              <span style="font-size:16px; font-weight:600; color:#252525;">{{ r.label }}</span>
+                              <span style="font-size:16px; color:#474747;">{{ r.value }}</span>
+                            </div>
+                          </sc-for>
+                        </div>
+                        <div style="margin-top:20px;">
+                          <sc-for list="{{ s.statusRows }}" as="r" hint-placeholder-count="3">
+                            <div onClick="{{ r.onClick }}" class="dh-row" style="display:flex; align-items:center; gap:16px; padding:22px 0; border-top:1px solid #EDEDED; cursor:pointer;">
+                              <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;">
+                                <span style="font-size:16px; font-weight:700; color:#252525;">{{ r.label }}</span>
+                                <sc-if value="{{ r.hasValue }}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: var(--color-blue-700); font-family: inherit; font-weight: 600; text-decoration-line: underline">Patio Terminal Profile</span></sc-if>
+                              </div>
+                              <sc-if value="{{ r.dotBadge }}" hint-placeholder-val="{{ false }}">
+                                <span style="display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#252525; border:1px solid #DADADA; background:#fff; border-radius:999px; padding:5px 14px;"><span style="width:8px; height:8px; border-radius:50%; background:#71B314;"></span>{{ r.badge }}</span>
+                              </sc-if>
+                              <sc-if value="{{ r.solidBadge }}" hint-placeholder-val="{{ false }}">
+                                <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#1F2421; background:#E3F2C9; border-radius:999px; padding:5px 14px;">{{ r.badge }}</span>
+                              </sc-if>
+                              <span class="ms" style="font-size:24px; color:#666;">chevron_right</span>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <!-- latest connection -->
+                    <sc-if value="{{ s.isConnLatest }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="font-size:16px; color:#666; margin-bottom:24px;">{{ s.desc }}</div>
+                        <div style="display:flex; flex-wrap:wrap; gap:24px 16px;">
+                          <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="4">
+                            <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                              <span style="font-size:16px; font-weight:600; color:#252525;">{{ r.label }}</span>
+                              <span style="font-size:16px; color:#474747;">{{ r.value }}</span>
+                            </div>
+                          </sc-for>
+                        </div>
+                        
+                        
+                        <div style="display:flex; flex-wrap:wrap; gap:24px 16px;">
+                          <sc-for list="{{ s.subRows }}" as="r" hint-placeholder-count="2">
+                            <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                              
+                              
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <!-- enabled connections checklist -->
+                    <sc-if value="{{ s.isConnEnabled }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="font-size:16px; color:#666; margin-bottom:24px;">{{ s.desc }}</div>
+                        <div style="display:flex; align-items:center; gap:28px;">
+                          <span class="ms" style="font-size:26px; color:#71B314;">check_circle</span>
+                          <sc-for list="{{ s.conns }}" as="c" hint-placeholder-count="4">
+                            <span style="display:flex; align-items:center; gap:8px; font-size:16px; color:#252525;"><span class="ms" style="font-size:22px; color:#666;">{{ c.icon }}</span>{{ c.label }}</span>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-if>
+                  </div>
+                  </sc-if>
+
+                  <!-- connection history (collapsible rows) -->
+                  <sc-if value="{{ s.isConnHistory }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:28px 40px 12px;">
+                      <h3 style="font-family:var(--font-body); font-size:18px; font-weight:600; color:#252525; margin:0 0 20px;">{{ s.title }}</h3>
+                      <div style="display:flex; align-items:center; padding:0 0 12px; border-bottom:1px solid #E5E5E5; font-size:16px; color:#666;">
+                        <div style="width:48px; flex:none;"></div>
+                        <div style="flex:1; min-width:240px;">{{ s.col1Head }}</div>
+                        <div style="width:200px; flex:none;">{{ s.col2Head }}</div>
+                        <div style="width:220px; flex:none;">{{ s.col3Head }}</div>
+                      </div>
+                      <sc-for list="{{ s.histRows }}" as="h" hint-placeholder-count="5">
+                        <div>
+                          <div style="display:flex; align-items:center; padding:16px 0; border-bottom:1px solid #EDEDED;">
+                            <div style="width:48px; flex:none; display:flex; align-items:center;">
+                              <button onClick="{{ h.onToggle }}" style="border:none; background:none; cursor:pointer; padding:0; display:flex; align-items:center; color:#252525;"><span class="ms" style="font-size:24px;">{{ h.caretIcon }}</span></button>
+                            </div>
+                            <div style="flex:1; min-width:240px; display:flex; align-items:center; gap:14px;">
+                              <span class="ms" style="font-size:24px; color:#252525;">{{ h.icon }}</span>
+                              <div style="display:flex; flex-direction:column; gap:2px;">
+                                <span style="font-size:17px; font-weight:600; color:#252525;">{{ h.name }}</span>
+                                <sc-if value="{{ h.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px; color:#666;">{{ h.sub }}</span></sc-if>
+                              </div>
+                            </div>
+                            <div style="width:200px; flex:none;">
+                              <span style="display:inline-flex; align-items:center; font-size:13px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; border-radius:6px; padding:5px 12px; color:{{ h.statusFg }}; background:{{ h.statusBg }};">{{ h.status }}</span>
+                            </div>
+                            <div style="width:220px; flex:none; font-size:16px; color:#252525;">{{ h.time }}</div>
+                          </div>
+                          <sc-if value="{{ h.expanded }}" hint-placeholder-val="{{ false }}">
+                            <sc-for list="{{ h.details }}" as="d" hint-placeholder-count="3">
+                              <div style="display:flex; align-items:center; background:{{ d.rowBg }}; margin:0 -40px; padding:14px 40px;">
+                                <div style="width:48px; flex:none;"></div>
+                                <div style="flex:1; min-width:240px; padding-left:38px; font-size:16px; color:#252525;">{{ d.label }}</div>
+                                <div style="width:200px; flex:none; font-size:16px; color:#474747;">{{ d.value }}</div>
+                                <div style="width:220px; flex:none;"></div>
+                              </div>
+                            </sc-for>
+                          </sc-if>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+
+                  <!-- printer: device information -->
+                  <sc-if value="{{ s.isPrinterInfo }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:28px 40px 32px;">
+                      <h3 style="font-family:var(--font-body); font-size:20px; font-weight:700; color:#252525; margin:0 0 24px;">{{ s.title }}</h3>
+                      <div style="display:flex; gap:36px; align-items:flex-start; padding-bottom:24px; border-bottom:1px solid #E5E5E5;">
+                        <div style="position:relative; width:200px; height:200px; flex:none; border-radius:8px; background:#F7F7F7; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                          <img src="{{ s.img }}" alt="" style="width:100%; height:100%; object-fit:contain;">
+                          <span style="position:absolute; right:10px; bottom:10px; width:18px; height:18px; border-radius:50%; background:#71B314; box-shadow:0 0 0 4px #fff;"></span>
+                        </div>
+                        <div style="flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:28px 16px; align-content:flex-start;">
+                          <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                            <span style="font-size:16px; font-weight:600; color:#252525;">Device name</span>
+                            <span style="font-size:16px; color:#474747;">{{ s.pName }}</span>
+                          </div>
+                          <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                            <span style="font-size:16px; font-weight:600; color:#252525;">Device model</span>
+                            <span style="font-size:16px; color:#474747;">{{ s.pModel }}</span>
+                          </div>
+                          <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                            <span style="font-size:16px; font-weight:600; color:#252525;">Serial number</span>
+                            <span style="font-size:16px; color:#474747;">{{ s.pSerial }}</span>
+                          </div>
+                          <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                            <span style="font-size:16px; font-weight:600; color:#252525;">Backup printer</span>
+                            <a href="#" class="dh-link" style="align-self:flex-start; font-size:16px; font-weight:600; color:#2B4FB9; text-decoration:none;">{{ s.pBackup }}</a>
+                          </div>
+                        </div>
+                      </div>
+                      <div style="display:flex; flex-wrap:wrap; gap:28px 16px; padding-top:24px;">
+                        <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                          <span style="font-size:16px; font-weight:600; color:#252525;">Location</span>
+                          <span style="font-size:16px; color:#474747;">{{ s.pLocation }}</span>
+                          <span style="font-size:14px; color:#666;">{{ s.pLocationSub }}</span>
+                        </div>
+                        <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                          <span style="font-size:16px; font-weight:600; color:#252525;">Restaurant GUID</span>
+                          <span style="font-size:16px; color:#474747;">{{ s.pGuid }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <!-- printer: current issues -->
+                  <sc-if value="{{ s.isPrinterIssues }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:28px 40px 32px;">
+                      <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:24px;">
+                        <h3 style="font-family:var(--font-body); font-size:20px; font-weight:700; color:#252525; margin:0;">{{ s.title }}</h3>
+                        <div style="flex:1;"></div>
+                        <span style="font-size:13px; color:#666;">Last updated: 4:52 PM, 10/31/2022</span>
+                      </div>
+                      <div style="display:flex; gap:16px; margin-bottom:24px;">
+                        <div style="min-width:200px; border:1px solid #E5E5E5; border-radius:8px; padding:18px 20px; display:flex; flex-direction:column; gap:14px;">
+                          <span style="font-size:16px; color:#666;">Device status</span>
+                          <span style="align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#2E7D12; background:#E8F7D4; border-radius:4px; padding:4px 12px;">Online</span>
+                        </div>
+                        <div style="min-width:200px; border:1px solid #E5E5E5; border-radius:8px; padding:18px 20px; display:flex; flex-direction:column; gap:10px;">
+                          <span style="font-size:16px; color:#666;">Alerts</span>
+                          <span style="font-family:var(--font-display); font-size:26px; font-weight:600; color:#252525;">1</span>
+                        </div>
+                      </div>
+                      <div style="font-size:16px; color:#666; padding-bottom:14px; border-bottom:1px solid #E5E5E5;">Issue</div>
+                      <div style="font-size:16px; color:#252525; padding:16px 0 14px; border-bottom:1px solid #E5E5E5;">Duplicate IPs on this device</div>
+                      <div style="display:flex; justify-content:flex-end; margin-top:24px;">
+                        <a href="#" class="dh-link" style="font-size:17px; font-weight:700; color:#2B4FB9; text-decoration:underline;">View all</a>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <!-- printer: connected devices -->
+                  <sc-if value="{{ s.isConnectedDevices }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:28px 40px 24px;">
+                      <h3 style="font-family:var(--font-body); font-size:20px; font-weight:700; color:#252525; margin:0 0 24px;">{{ s.title }}</h3>
+                      <div style="display:flex; align-items:center; padding:0 0 12px; border-bottom:1px solid #E5E5E5; font-size:15px; color:#666;">
+                        <div style="flex:1; min-width:220px;">Name</div>
+                        <div style="width:150px; flex:none;">Device status</div>
+                        <div style="width:90px; flex:none;">Alerts</div>
+                        <div style="width:130px; flex:none;">Last seen</div>
+                        <div style="width:150px; flex:none;">IP address</div>
+                      </div>
+                      <div style="display:flex; align-items:center; padding:16px 0; border-bottom:1px solid #EDEDED;">
+                        <div style="flex:1; min-width:220px; display:flex; align-items:center; gap:16px;">
+                          <div style="width:72px; height:56px; flex:none; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                            <img src="assets/devices/toast-flex.png" alt="" style="max-width:100%; max-height:100%; object-fit:contain;">
+                          </div>
+                          <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">
+                            <a href="#" class="dh-link" style="font-size:17px; font-weight:600; color:#2B4FB9; text-decoration:none;">Server Stand…</a>
+                            <span style="font-size:15px; color:#666;">Toast Flex 3 Terminal</span>
+                          </div>
+                        </div>
+                        <div style="width:150px; flex:none;">
+                          <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#1F2421; background:#E3F2C9; border-radius:999px; padding:5px 14px;">Online</span>
+                        </div>
+                        <div style="width:90px; flex:none; display:flex; align-items:center; gap:8px;">
+                          <span style="font-size:17px; font-weight:600; color:#2B4FB9;">0</span>
+                          <span class="ms" style="font-size:22px; color:#1F8A3B;">check_circle</span>
+                        </div>
+                        <div style="width:130px; flex:none; display:flex; flex-direction:column; line-height:1.3;">
+                          <span style="font-size:16px; color:#252525;">Jul 8, 2024</span>
+                          <span style="font-size:14px; color:#666;">12:00 PM</span>
+                        </div>
+                        <div style="width:150px; flex:none; font-size:16px; color:#252525;">192.168.1.100</div>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <!-- printer: connected cash drawers -->
+                  <sc-if value="{{ s.isCashDrawers }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:28px 40px 28px;">
+                      <h3 style="font-family:var(--font-body); font-size:20px; font-weight:700; color:#252525; margin:0 0 24px;">{{ s.title }}</h3>
+                      <div style="display:flex; align-items:center; padding:0 0 12px; border-bottom:1px solid #E5E5E5; font-size:15px; color:#666;">
+                        <div style="flex:1; min-width:240px;">Name</div>
+                        <div style="width:200px; flex:none;">Connection</div>
+                        <div style="width:160px; flex:none;">Last opened</div>
+                      </div>
+                      <div style="display:flex; align-items:center; padding:16px 0; border-bottom:1px solid #EDEDED;">
+                        <div style="flex:1; min-width:240px; display:flex; align-items:center; gap:16px;">
+                          <div style="width:72px; height:52px; flex:none; display:flex; align-items:center; justify-content:center; color:#9A9A9A;">
+                            <span class="ms" style="font-size:34px;">point_of_sale</span>
+                          </div>
+                          <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">
+                            <a href="#" class="dh-link" style="font-size:17px; font-weight:600; color:#2B4FB9; text-decoration:none;">Main cash drawer</a>
+                            <span style="font-size:15px; color:#666;">Cash drawer</span>
+                          </div>
+                        </div>
+                        <div style="width:200px; flex:none;">
+                          <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#1F2421; background:#E3F2C9; border-radius:999px; padding:5px 14px;">Connected</span>
+                        </div>
+                        <div style="width:160px; flex:none; display:flex; flex-direction:column; line-height:1.3;">
+                          <span style="font-size:16px; color:#252525;">Jul 8, 2024</span>
+                          <span style="font-size:14px; color:#666;">12:00 PM</span>
+                        </div>
+                      </div>
+                      <div style="margin-top:28px;">
+                        <h4 style="font-family:var(--font-body); font-size:16px; font-weight:700; color:#252525; margin:0 0 16px;">Related settings</h4>
+                        <a href="#" class="dh-link" style="display:inline-flex; align-items:center; gap:10px; font-size:17px; font-weight:600; color:#2B4FB9; text-decoration:none;"><span class="ms" style="font-size:22px;">settings</span>Configure cash drawer</a>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <!-- skeleton (prototype placeholder) -->
+                  <sc-if value="{{ s.isSkeleton }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:28px 40px 36px;">
+                      <div style="height:24px; width:220px; border-radius:6px; background:#ECECEF; margin-bottom:28px;"></div>
+                      <div style="display:flex; gap:36px; align-items:flex-start;">
+                        <div style="width:200px; height:160px; flex:none; border-radius:8px; background:#F0F0F2;"></div>
+                        <div style="flex:1; display:flex; flex-direction:column; gap:18px;">
+                          <sc-for list="{{ s.lines }}" as="ln" hint-placeholder-count="6">
+                            <div style="display:flex; flex-direction:column; gap:8px;">
+                              <div style="height:14px; width:120px; border-radius:5px; background:#ECECEF;"></div>
+                              <div style="height:16px; width:{{ ln.w }}; border-radius:5px; background:#F0F0F2;"></div>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <!-- IQ help banner -->
+                  <sc-if value="{{ s.isIqHelp }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:24px 40px; display:flex; align-items:center; gap:16px;">
+                      <span class="ms" style="font-size:24px; color:#5069C3;">auto_awesome</span>
+                      <span style="flex:1; font-size:18px; font-weight:600; color:#252525;">{{ s.title }}</span>
+                      <button style="display:flex; align-items:center; gap:10px; height:48px; padding:0 22px; border:2px solid transparent; border-radius:12px; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(100deg,#6FA8FF,#9B6BE0,#E98FB5,#F6A37A) border-box; color:#1A1A1A; font-family:inherit; font-size:17px; font-weight:700; cursor:pointer;"><span class="ms" style="font-size:22px; color:#1A1A1A;">ink_pen</span>{{ s.iqAction }}</button>
+                    </div>
+                  </sc-if>
+
+                  <!-- profile card + toolbar -->
+                  <sc-if value="{{ s.isProfile }}" hint-placeholder-val="{{ false }}">
+                    <div>
+                      <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:24px;">
+                        <div style="font-size:16px; font-weight:600; color:#252525; margin-bottom:4px;">{{ s.label }}</div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                          <a href="#" class="dh-link" style="font-size:16px; font-weight:600; color:#2B4FB9; text-decoration:underline;">Patio Terminal Profile</a>
+                          <span style="font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; border-radius:4px; padding:3px 9px; color:{{ s.valueBadgeFg }}; background:{{ s.valueBadgeBg }};">{{ s.valueBadge }}</span>
+                        </div>
+                      </div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                        <div style="display:flex; align-items:center; gap:10px; width:328px; height:48px; padding:0 14px; border:1px solid #C0C0C0; border-radius:8px; background:#fff; color:#A9A9A9;"><span class="ms" style="font-size:22px;">search</span><span style="font-size:15px;">Search settings</span></div>
+                        <button style="display:flex; align-items:center; gap:8px; border:none; background:none; cursor:pointer; font-family:inherit; font-size:15px; font-weight:600; color:#2B4FB9;"><span class="ms" style="font-size:20px;">unfold_more</span>Expand all</button>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <!-- collapsible settings panel -->
+                  <sc-if value="{{ s.isCollapsible }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:24px;">
+                      <div onClick="{{ s.onPanelToggle }}" style="display:flex; align-items:flex-start; gap:12px; cursor:pointer;">
+                        <div style="flex:1; min-width:0;">
+                          <div style="font-family:var(--font-display); font-size:18px; font-weight:600; color:#252525;">{{ s.title }}</div>
+                          <div style="font-size:16px; color:#666; margin-top:4px;">{{ s.desc }}</div>
+                        </div>
+                        
+                        <span class="ms" style="font-size:24px; color:#666; transition:transform 150ms; transform:rotate({{ s.panelCaret }});">expand_more</span>
+                      </div>
+                      <sc-if value="{{ s.panelOpen }}" hint-placeholder-val="{{ false }}">
+                        <div style="border-top:1px solid #EDEDED; margin-top:20px; padding-top:20px; display:flex; flex-wrap:wrap; gap:24px 16px;">
+                          <sc-for list="{{ s.openRows }}" as="r" hint-placeholder-count="2">
+                            <div style="width:calc(50% - 8px); display:flex; flex-direction:column; gap:4px;">
+                              <span style="font-size:16px; font-weight:600; color:#252525;">{{ r.label }}</span>
+                              <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; border-radius:4px; padding:3px 9px; color:{{ r.badgeFg }}; background:{{ r.badgeBg }};">{{ r.value }}</span></sc-if>
+                              <sc-if value="{{ r.plain }}" hint-placeholder-val="{{ true }}"><span style="font-size:16px; color:#474747;">{{ r.value }}</span></sc-if>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+
+                  <!-- detail panel (applications / software / hardware) -->
+                  <sc-if value="{{ s.isDetailPanel }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:24px 32px;">
+                      <div onClick="{{ s.onPanelToggle }}" style="display:flex; align-items:center; gap:12px; cursor:pointer;">
+                        <h3 style="flex:1; font-family:var(--font-display); font-size:22px; font-weight:600; color:#252525; margin:0;">{{ s.title }}</h3>
+                        <span class="ms" style="font-size:26px; color:#252525; transition:transform 150ms; transform:rotate({{ s.panelCaret }});">expand_more</span>
+                      </div>
+                      <sc-if value="{{ s.panelOpen }}" hint-placeholder-val="{{ false }}">
+                        <div style="margin-top:20px;">
+
+                          <!-- application table layout -->
+                          <sc-if value="{{ s.layoutApp }}" hint-placeholder-val="{{ false }}">
+                            <div>
+                              <div style="display:flex; align-items:center; padding:0 0 12px; border-bottom:1px solid #E5E5E5; font-size:16px; color:#666;">
+                                <div style="flex:1; min-width:240px;">{{ s.appCol1 }}</div>
+                                <div style="width:150px; flex:none;">{{ s.appCol2 }}</div>
+                                <div style="width:150px; flex:none;">{{ s.appCol3 }}</div>
+                              </div>
+                              <sc-for list="{{ s.appRows }}" as="r" hint-placeholder-count="3">
+                                <sc-if value="{{ r.isBand }}" hint-placeholder-val="{{ false }}">
+                                  <div style="background:#F2F2F2; margin:0 -32px; padding:8px 32px; font-size:14px; font-weight:700; color:#252525;">{{ r.band }}</div>
+                                </sc-if>
+                                <sc-if value="{{ r.isData }}" hint-placeholder-val="{{ true }}">
+                                  <div style="display:flex; align-items:center; padding:16px 0; border-bottom:1px solid #EDEDED;">
+                                    <div style="flex:1; min-width:240px; font-size:16px; color:#252525;">{{ r.name }}</div>
+                                    <div style="width:150px; flex:none; font-size:16px; color:#474747;">{{ r.version }}</div>
+                                    <div style="width:150px; flex:none; font-size:16px; color:#474747;">{{ r.state }}</div>
+                                  </div>
+                                </sc-if>
+                              </sc-for>
+                            </div>
+                          </sc-if>
+
+                          <!-- kv sections layout -->
+                          <sc-if value="{{ s.layoutKv }}" hint-placeholder-val="{{ false }}">
+                            <div>
+                              <sc-for list="{{ s.visibleGroups }}" as="g" hint-placeholder-count="2">
+                                <div>
+                                  <div style="background:#F2F2F2; margin:0 -32px; padding:9px 32px; font-size:14px; font-weight:700; color:#252525;">{{ g.band }}</div>
+                                  <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+                                    <div style="display:flex; align-items:center; gap:24px; padding:14px 0; border-bottom:1px solid #EDEDED;">
+                                      <div style="flex:1; min-width:0; font-size:16px; color:#252525;">{{ r.label }}</div>
+                                      <div style="flex:1; min-width:0; font-size:16px; color:#474747;">{{ r.value }}</div>
+                                    </div>
+                                  </sc-for>
+                                </div>
+                              </sc-for>
+                            </div>
+                          </sc-if>
+
+                          <!-- show/hide more toggle -->
+                          <div style="display:flex; justify-content:center; padding-top:24px;">
+                            <a href="#" onClick="{{ s.onMoreToggle }}" class="dh-link" style="font-size:17px; font-weight:700; color:#2B4FB9; text-decoration:none;">{{ s.moreLabel }}</a>
+                          </div>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+
+                  <!-- settings panel (collapsible, blocks) -->
+                  <sc-if value="{{ s.isSettingsPanel }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08); padding:24px 32px;">
+                      <div onClick="{{ s.onPanelToggle }}" style="display:flex; align-items:flex-start; gap:12px; cursor:pointer;">
+                        <div style="flex:1; min-width:0;">
+                          <div style="font-family:var(--font-display); font-size:18px; font-weight:600; color:#252525;">{{ s.title }}</div>
+                          <div style="font-size:16px; color:#666; margin-top:4px;">{{ s.desc }}</div>
+                        </div>
+                        <sc-if value="{{ s.hasBadge }}" hint-placeholder-val="{{ false }}">
+                          <span style="font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; border-radius:999px; padding:5px 12px; color:{{ s.badgeFg }}; background:{{ s.badgeBg }}; white-space:nowrap; margin-top:2px;">{{ s.badge }}</span>
+                        </sc-if>
+                        <span class="ms" style="font-size:24px; color:#666; transition:transform 150ms; transform:rotate({{ s.panelCaret }});">expand_more</span>
+                      </div>
+                      <sc-if value="{{ s.panelOpen }}" hint-placeholder-val="{{ false }}">
+                        <div style="border-top:1px solid #EDEDED; margin-top:20px; padding-top:24px; display:flex; flex-direction:column;">
+                          <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="4">
+                            <sc-if value="{{ b.isSub }}" hint-placeholder-val="{{ false }}">
+                              <div style="font-family:var(--font-body); font-size:18px; font-weight:700; color:#252525; margin:0 0 18px;">{{ b.text }}</div>
+                            </sc-if>
+                            <sc-if value="{{ b.isField }}" hint-placeholder-val="{{ true }}">
+                              <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:24px;">
+                                <span style="font-size:16px; font-weight:700; color:#252525;">{{ b.label }}</span>
+                                <sc-if value="{{ b.hasDesc }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px; color:#666;">{{ b.desc }}</span></sc-if>
+                                <span style="font-size:16px; color:#252525;">{{ b.value }}</span>
+                              </div>
+                            </sc-if>
+                            <sc-if value="{{ b.isRelated }}" hint-placeholder-val="{{ false }}">
+                              <div style="margin-bottom:8px;">
+                                <div style="font-size:16px; font-weight:700; color:#252525; margin-bottom:14px;">Related settings</div>
+                                <div style="display:flex; flex-wrap:wrap; gap:32px;">
+                                  <sc-for list="{{ b.links }}" as="l" hint-placeholder-count="2">
+                                    <a href="#" class="dh-link" style="display:inline-flex; align-items:center; gap:10px; font-size:16px; font-weight:700; color:#2B4FB9; text-decoration:none;"><span class="ms" style="font-size:22px;">{{ l.icon }}</span>{{ l.label }}</a>
+                                  </sc-for>
+                                </div>
+                              </div>
+                            </sc-if>
+                            <sc-if value="{{ b.isDivider }}" hint-placeholder-val="{{ false }}">
+                              <div style="height:1px; background:#E5E5E5; margin:4px 0 28px;"></div>
+                            </sc-if>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+
+  <!-- firmware check dialog -->
+  <sc-if value="{{ fwOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseFw }}" style="position:fixed; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:50; font-family:'Source Sans 3', sans-serif;">
+      <div style="width:440px; max-width:calc(100% - 32px); background:#fff; border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,0.2); padding:40px 36px;">
+        <sc-if value="{{ fwChecking }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:24px; text-align:center;">
+            <div style="width:48px; height:48px; border:4px solid #E5E5E5; border-top-color:#5069C3; border-radius:50%; animation:dh-spin 0.8s linear infinite;"></div>
+            <div style="font-size:18px; font-weight:600; color:#252525;">Checking latest firmware version…</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ fwDone }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center;">
+            <span class="ms fill" style="font-size:56px; color:#71B314;">check_circle</span>
+            <div style="font-size:20px; font-weight:600; color:#252525;">Your firmware is up-to-date</div>
+            <button onClick="{{ onCloseFw }}" style="margin-top:8px; height:44px; padding:0 24px; border:none; border-radius:8px; background:#5069C3; color:#fff; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer;">Done</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;showThumbnails&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { view: 'table', expanded: {}, deviceId: 'patio', tab: 'summary', anchor: '', openPanels: {}, showMore: {}, fwDialog: null };
+
+  togglePanel(id) { this.setState(s => ({ openPanels: { ...s.openPanels, [id]: !s.openPanels[id] } })); }
+  toggleMore(id) { this.setState(s => ({ showMore: { ...s.showMore, [id]: !s.showMore[id] } })); }
+  openFwCheck() {
+    this.setState({ fwDialog: 'checking' });
+    clearTimeout(this._fwTimer);
+    this._fwTimer = setTimeout(() => this.setState({ fwDialog: 'done' }), 2200);
+  }
+  closeFwDialog() { clearTimeout(this._fwTimer); this.setState({ fwDialog: null }); }
+
+  // ---- status badge palette ----
+  badge(type) {
+    const m = {
+      success: { fg: '#2E7D12', bg: '#E8F7D4' },
+      neutral: { fg: '#666666', bg: '#F0F0F0' },
+      error:   { fg: '#D40023', bg: '#FFE6E9' },
+      info:    { fg: '#2B4FB9', bg: '#E7EAF6' },
+      warning: { fg: '#946200', bg: '#FEF6D9' }
+    };
+    return m[type] || m.neutral;
+  }
+
+  connMeta(t) {
+    const m = {
+      usb: { icon: 'usb', label: 'USB-C' },
+      ethernet: { icon: 'lan', label: 'Ethernet' },
+      wifi: { icon: 'wifi', label: 'TOASTED_BITES' },
+      cellular: { icon: 'signal_cellular_alt', label: 'Cellular' }
+    };
+    return m[t];
+  }
+
+  devices() {
+    return [
+      { id:'patio', name:'Patio Terminal', sub:'Toast Flex 14"', type:'terminal', img:'assets/devices/toast-flex.png',
+        status:'Online', statusType:'success', alerts:2, serial:'TFX14-09876543', date:'Jul 8, 2024', time:'12:00 PM',
+        conns:['usb','ethernet'], ip:'192.168.1.41', mode:'POS',
+        accessories:[
+          {name:'Direct Attach Tap', status:'Connected', statusType:'success'},
+          {name:'Front Counter Tap', status:'Disconnected', statusType:'error'},
+          {name:'Main Cash Drawer', status:'Connected', statusType:'success'}
+        ]},
+      { id:'fc1', name:'Front Counter 1', sub:'Toast Flex 14"', type:'terminal', img:'assets/devices/toast-flex.png',
+        status:'Online', statusType:'success', alerts:0, serial:'TFX14-04412', date:'Jul 8, 2024', time:'12:00 PM',
+        conns:['usb','ethernet'], ip:'192.168.1.42', mode:'POS',
+        accessories:[
+          {name:'Card Reader', status:'Connected', statusType:'success'},
+          {name:'Receipt Printer', status:'Connected', statusType:'success'}
+        ]},
+      { id:'dt', name:'Drive-Thru Handheld', sub:'Toast Go 3', type:'handheld', img:'assets/devices/toast-go.png',
+        status:'Online', statusType:'success', alerts:1, serial:'TG3-77C2210', date:'Jul 8, 2024', time:'12:00 PM',
+        conns:['wifi','cellular'], ip:'192.168.1.88', mode:'POS', accessories:[] },
+      { id:'kp', name:'Receipt Printer - Counter', sub:'TP200 - Toast Receipt Printer', type:'printer', img:'assets/devices/printer.png',
+        status:'Online', statusType:'success', alerts:0, serial:'TP200-55C09', date:'Jul 8, 2024', time:'12:00 PM',
+        conns:['usb','ethernet'], ip:'192.168.1.51', mode:'POS',
+        accessories:[ {name:'Kitchen Cash Drawer', status:'Connected', statusType:'success'} ] },
+      { id:'bp', name:'Receipt Printer - Back', sub:'TP200 - Toast Receipt Printer', type:'printer', img:'assets/devices/printer.png',
+        status:'Offline', statusType:'neutral', alerts:0, serial:'TP200-55D12', date:'Jul 8, 2024', time:'12:00 PM',
+        conns:['usb','ethernet'], ip:'', mode:'POS', accessories:[] },
+      { id:'router', name:'Router', sub:'Cisco ISR 4451', type:'network', img:'assets/devices/router.png',
+        status:'Offline', statusType:'neutral', alerts:null, serial:'CIS-4451-991', date:'Jul 8, 2024', time:'12:00 PM',
+        conns:[], ip:'192.168.1.1', mode:'', accessories:[] },
+      { id:'ap', name:'Indoor access point', sub:'Aruba AP-635', type:'network', img:null, fallbackIcon:'router',
+        status:'Offline', statusType:'neutral', alerts:null, serial:'ARU-635-220', date:'Jul 8, 2024', time:'12:00 PM',
+        conns:[], ip:'192.168.1.2', mode:'', accessories:[] },
+      { id:'switch', name:'Network switch', sub:'Juniper EX4400-48T', type:'network', img:null, fallbackIcon:'dns',
+        status:'Offline', statusType:'neutral', alerts:null, serial:'JUN-EX44-77', date:'Jul 8, 2024', time:'12:00 PM',
+        conns:[], ip:'192.168.1.3', mode:'', accessories:[] }
+    ];
+  }
+
+  toggle(id) { this.setState(s => ({ expanded: { ...s.expanded, [id]: !s.expanded[id] } })); }
+
+  open(id) { this.setState({ view:'details', deviceId:id, tab:'summary', anchor:'' }); if(this._scroll) this._scroll.scrollTop = 0; }
+
+  back() { this.setState({ view:'table' }); if(this._scroll) this._scroll.scrollTop = 0; }
+
+  setTab(t) { this.setState({ tab:t, anchor:'' }); if(this._scroll) this._scroll.scrollTop = 0; }
+
+  goToTab(tab, anchor) {
+    this.setState({ tab, anchor: anchor || '' });
+    if (this._scroll) this._scroll.scrollTop = 0;
+    if (anchor) {
+      clearTimeout(this._navTimer);
+      let tries = 0;
+      const attempt = () => {
+        const c = this._scroll;
+        const el = c && c.querySelector('#' + anchor);
+        if (el) { c.scrollTo({ top: el.offsetTop - 88, behavior:'auto' }); return; }
+        if (tries++ < 20) this._navTimer = setTimeout(attempt, 50);
+      };
+      this._navTimer = setTimeout(attempt, 60);
+    }
+  }
+
+  navTo(domId) {
+    this.setState({ anchor: domId });
+    const c = this._scroll;
+    if (!c) return;
+    const el = c.querySelector('#' + domId);
+    if (el) c.scrollTo({ top: el.offsetTop - 88, behavior:'smooth' });
+  }
+
+  onScroll() {
+    const c = this._scroll; if (!c) return;
+    const secs = [...c.querySelectorAll('[data-section]')];
+    let cur = '';
+    for (const el of secs) { if (el.offsetTop - 120 <= c.scrollTop) cur = el.getAttribute('data-section'); }
+    if (cur && cur !== this.state.anchor) this.setState({ anchor: cur });
+  }
+
+  // ---------- table rows ----------
+  buildRows(showThumb) {
+    const out = [];
+    const exp = this.state.expanded;
+    for (const d of this.devices()) {
+      const isExp = !!exp[d.id];
+      const expandable = d.accessories && d.accessories.length > 0;
+      const sb = this.badge(d.statusType);
+      let alertWarn=false, alertOk=false, alertNone=false;
+      if (d.alerts === null) alertNone = true;
+      else if (d.alerts > 0) alertWarn = true;
+      else alertOk = true;
+      out.push({
+        id:d.id, isAccessory:false, expandable, expanded:isExp,
+        caretDeg: isExp ? '90deg' : '0deg',
+        bg:'#FFFFFF', minH:'80px',
+        showThumb: showThumb, hasImg: showThumb && !!d.img, noImg: showThumb && !d.img,
+        img:d.img, fallbackIcon:d.fallbackIcon || 'devices_other',
+        namePad:'0px',
+        name:d.name, sub:d.sub,
+        status:d.status, statusFg:sb.fg, statusBg:sb.bg,
+        alertWarn, alertOk, alertNone, alerts:String(d.alerts),
+        serial:d.serialFix || d.serial,
+        lastSeenDate:d.date, lastSeenTime:d.time,
+        conns: d.conns.map(c => this.connMeta(c)), noConns: d.conns.length === 0,
+        ip: d.ip || '\u2014\u2014', mode: d.mode || '\u2014\u2014',
+        onToggle: () => this.toggle(d.id),
+        onOpen: (e) => { e.preventDefault(); this.open(d.id); }
+      });
+      if (isExp && expandable) {
+        for (const a of d.accessories) {
+          const ab = this.badge(a.statusType);
+          out.push({
+            id:d.id+'-'+a.name, isAccessory:true, expandable:false, expanded:false, caretDeg:'0deg',
+            bg:'#FBFBFC', minH:'64px',
+            showThumb:false, hasImg:false, noImg:false, img:null, fallbackIcon:'',
+            namePad:'8px',
+            name:a.name, sub:'',
+            status:a.status, statusFg:ab.fg, statusBg:ab.bg,
+            alertWarn:false, alertOk:false, alertNone:true, alerts:'',
+            serial:'\u2014\u2014',
+            lastSeenDate:d.date, lastSeenTime:d.time,
+            conns:[], noConns:true,
+            ip:'\u2014\u2014', mode:'\u2014\u2014',
+            onToggle:()=>{}, onOpen:(e)=>{ e.preventDefault(); }
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  // ---------- details content ----------
+  tabDefs() {
+    return [
+      { id:'summary', label:'Summary' },
+      { id:'connection', label:'Connection' },
+      { id:'settings', label:'Settings' },
+      { id:'system', label:'System & support' }
+    ];
+  }
+
+  kvRow(label, value, badgeType, link) {
+    if (badgeType) { const b = this.badge(badgeType); return { label, value, hasBadge:true, plain:false, badgeFg:b.fg, badgeBg:b.bg, hasLink:!!link, link:link||'' }; }
+    return { label, value, hasBadge:false, plain:true, badgeFg:'', badgeBg:'', hasLink:!!link, link:link||'' };
+  }
+
+  trow(icon, name, col2, status, statusType) {
+    const b = this.badge(statusType);
+    return { icon, name, col2, status, badgeFg:b.fg, badgeBg:b.bg };
+  }
+
+  pill(type) {
+    const m = {
+      online:    { fg:'#1F2421', bg:'#E3F2C9' },
+      offline:   { fg:'#C12700', bg:'#FFE0E4' },
+      connected: { fg:'#1F2421', bg:'#E3F2C9' },
+      disconnected: { fg:'#1F2421', bg:'#FBE0E5' }
+    };
+    return m[type] || m.online;
+  }
+
+  tagPill(type) {
+    const m = {
+      primary: { fg:'#2B2B2B', bg:'#FBE3E8' },
+      backup:  { fg:'#2B2B2B', bg:'#E7E6F5' }
+    };
+    return m[type] || m.primary;
+  }
+
+  decoratePrinter(p) {
+    const expanded = !!this.state.expanded[p.id];
+    const sp = this.pill(p.status.toLowerCase());
+    const tg = p.tag ? this.tagPill(p.tagType) : null;
+    return {
+      ...p,
+      expandable: !!p.expandable,
+      expanded, caretDeg: expanded ? '90deg' : '0deg',
+      onToggle: () => this.toggle(p.id),
+      hasTag: !!p.tag, tagFg: tg?tg.fg:'', tagBg: tg?tg.bg:'',
+      statusFg: sp.fg, statusBg: sp.bg,
+      hasConn: !!p.conn,
+      showChildren: expanded && p.children && p.children.length > 0,
+      children: (p.children || []).map(c => {
+        const cp = this.pill(c.status.toLowerCase());
+        return { ...c, statusFg:cp.fg, statusBg:cp.bg };
+      })
+    };
+  }
+
+  decorateHistRow(h) {
+    const expanded = !!this.state.expanded[h.id];
+    const conn = h.status.toLowerCase() === 'connected';
+    return {
+      ...h,
+      expanded, caretIcon: expanded ? 'expand_less' : 'expand_more',
+      onToggle: () => this.toggle(h.id),
+      hasSub: !!h.sub,
+      statusFg: '#2B2B2B', statusBg: conn ? '#EAE6F7' : '#EDEDED',
+      details: (h.details||[]).map((d, i) => ({ ...d, rowBg: i % 2 === 0 ? '#F6F6F6' : '#FFFFFF' }))
+    };
+  }
+
+  decorateAccessory(a) {
+    const sp = this.pill(a.status.toLowerCase());
+    return {
+      ...a,
+      hasImg: !!a.img, noImg: !a.img,
+      img: a.img || '', fallbackIcon: a.fallbackIcon || 'devices_other',
+      statusFg: sp.fg, statusBg: sp.bg
+    };
+  }
+
+  checkItem(icon, label, on) {
+    return { icon, label, on,
+      checkIcon: on ? 'check_circle' : 'do_not_disturb_on',
+      checkColor: on ? '#71B314' : '#C0C0C0',
+      labelColor: on ? '#252525' : '#A9A9A9' };
+  }
+
+  panel(domId, navLabel, cat, title, desc, openRows, opts) {
+    opts = opts || {};
+    return { domId, navLabel, cat, type:'collapsible', title, desc,
+      panelBadge: opts.badge || 'Managed by profile', panelBadgeType: opts.badgeType || 'info',
+      groupTitle: opts.groupTitle, groupSub: opts.groupSub, openRows: openRows || [] };
+  }
+
+  sSub(text) { return { kind:'subheading', text }; }
+  sFld(label, desc, value) { return { kind:'field', label, desc, value }; }
+  sRel(links) { return { kind:'related', links }; }
+  sDiv() { return { kind:'divider' }; }
+  sLink(label, icon) { return { label, icon: icon || 'settings' }; }
+
+  spanel(domId, navLabel, cat, title, desc, blocks, opts) {
+    opts = opts || {};
+    return { domId, navLabel, cat, type:'settingspanel', title, desc, blocks: blocks || [],
+      badge: opts.badge || '', badgeType: opts.badgeType || 'info',
+      groupTitle: opts.groupTitle, groupSub: opts.groupSub };
+  }
+
+  printerSkeleton() {
+    return [ { domId:'skeleton', noNav:true, type:'skeleton',
+      lines:[ {w:'60%'},{w:'45%'},{w:'70%'},{w:'40%'},{w:'55%'},{w:'50%'} ] } ];
+  }
+
+  sectionsFor(tab) {
+    const dev = this.devices().find(d => d.id === this.state.deviceId) || this.devices()[0];
+
+    if (dev.type === 'printer') {
+      if (tab !== 'summary') return this.printerSkeleton();
+      return [
+        { domId:'iqhelp', noNav:true, type:'iqhelp', title:'Need help with this device?', iqAction:'Start a chat' },
+        { domId:'devinformation', navLabel:'Device information', type:'printerinfo', title:'Device information',
+          img: dev.img || 'assets/devices/printer.png',
+          pName: dev.name, pModel:'TP300 - Toast Printing Hub', pSerial:'P102D51O90083',
+          pBackup:'Receipt Printer (180)',
+          pLocation:'West Seattle', pLocationSub:'Brunch Barn Cafe',
+          pGuid:'02567c9f-c645-4922-92f0-59ddb1494a97' },
+        { domId:'issues', navLabel:'Current issues', type:'printerissues', title:'Current issues' },
+        { domId:'connecteddevices', navLabel:'Connected devices', type:'connecteddevices', title:'Connected devices' },
+        { domId:'cashdrawers', navLabel:'Connected cash drawers', type:'cashdrawers', title:'Connected cash drawers' }
+      ];
+    }
+
+    if (tab === 'summary') {
+      return [
+        { domId:'iqhelp', noNav:true, type:'iqhelp', title:'Need help with this device?', iqAction:'Start a chat' },
+        { domId:'devinformation', navLabel:'Device information', type:'devicesummary', title:'Device information',
+          img: dev.img || 'assets/devices/toast-flex.png',
+          topRows:[
+            { label:'Device name', value:dev.name, hasSub:false, sub:'' },
+            { label:'Device model', value:'Toast Flex 3 Terminal', hasSub:false, sub:'' },
+            { label:'Serial number', value:dev.serial, hasSub:false, sub:'' },
+            { label:'Device ID', value:'712872178GH626', hasSub:false, sub:'' },
+            { label:'Location', value:'West Seattle', hasSub:true, sub:'Brunch Barn Cafe' }
+          ],
+          midRows:[
+            { label:'Auto-fire Device?', value:'Yes' },
+            { label:'Primary mode', value:'Quick orders' }
+          ],
+          statusRows:[
+            { label:'Profile', value:'No profile assigned', hasValue:true, badge:'In sync', dotBadge:true, solidBadge:false, onClick:()=>this.goToTab('settings') },
+            { label:'Warranty status', value:'', hasValue:false, badge:'In warranty', dotBadge:false, solidBadge:true, onClick:()=>this.goToTab('system','warranty') },
+            { label:'PCI compliance status', value:'', hasValue:false, badge:'Compliant', dotBadge:false, solidBadge:true, onClick:()=>this.goToTab('system') }
+          ]},
+        { domId:'issues', navLabel:'Current issues', type:'issues', title:'Current issues', headerBadge:'2', headerBadgeType:'error',
+          issues:[
+            { icon:'warning', color:'#D40023', title:'Primary receipt printer offline', desc:'Printer A stopped responding to print jobs.', time:'2h ago' },
+            { icon:'error', color:'#946200', title:'Storage running low', desc:'Device storage is above 60% capacity.', time:'1d ago' }
+          ]},
+        { domId:'receiptprinters', navLabel:'Connected receipt printers', type:'receiptprinters', title:'Connected receipt printers',
+          printers:[
+            { id:'printerA', name:'Receipt Printer - Counter', sub:'TP200 - Toast Re\u2026', img:'assets/devices/printer-tp200.png',
+              tag:'Primary', tagType:'primary', status:'Offline', conn:'USB-C',
+              alerts:'0', lastPrintDate:'Jul 8, 2024', lastPrintTime:'12:00 PM', ip:'192.168.192.169',
+              expandable:true,
+              children:[ { name:'Main cash dr\u2026', sub:'Cash drawer', status:'Connected', alerts:'0' } ] },
+            { id:'printerB', name:'Receipt Printer - Back', sub:'TP200 - Toast Re\u2026', img:'assets/devices/printer-tp200.png',
+              tag:'Backup', tagType:'backup', status:'Online', conn:'',
+              alerts:'0', lastPrintDate:'Jul 8, 2024', lastPrintTime:'12:00 PM', ip:'192.168.192.169',
+              expandable:false, children:[] }
+          ]},
+        { domId:'accessories', navLabel:'Connected accessories', type:'accessories', title:'Connected accessories',
+          items:[
+            { name:'Front Counter Tap', sub:'Toast Tap - On Counter', img:'assets/devices/toast-tap.png', fallbackIcon:'contactless', status:'Connected', conn:'USB', serial:'SCN543210', date:'Jul 8, 2024', time:'12:00 PM' },
+            { name:'Custom name', sub:'Toast Tap - Embedded', img:'assets/devices/toast-tap.png', fallbackIcon:'contactless', status:'Connected', conn:'USB', serial:'SCN543210', date:'Jul 8, 2024', time:'12:00 PM' },
+            { name:'Direct Attach Tap', sub:'Toast Tap - Direct Attach', img:'assets/devices/toast-tap.png', fallbackIcon:'contactless', status:'Connected', conn:'USB-C', serial:'SCN543210', date:'Jul 8, 2024', time:'12:00 PM' },
+            { name:'Back Counter Sca\u2026', sub:'Zebra DS2208 Barcod\u2026', img:null, fallbackIcon:'barcode_scanner', status:'Disconnected', conn:'USB', serial:'SCN543210', date:'Jul 8, 2024', time:'12:00 PM' }
+          ]}
+      ];
+    }
+    if (tab === 'connection') {
+      return [
+        { domId:'latest', navLabel:'Latest connection', type:'connlatest', title:'Latest connection',
+          desc:'The device last used the connection type below',
+          rows:[ this.kvRow('Connection type','Ethernet (LAN)'), this.kvRow('MAC address','AA:BB:CC:11:22:33'), this.kvRow('IP address','192.168.1.41'), this.kvRow('Link speed','1 Gbps') ],
+          subTitle:'Mobile data (backup)',
+          subRows:[ this.kvRow('ICCID','MMCC-IINN-NNNN-NNNN-NN'), this.kvRow('IMEI','WW-XXXXXX-YYYYYY-Z') ]},
+        { domId:'enabled', navLabel:'Enabled connections', type:'connenabled', title:'Enabled connections',
+          desc:'The device can use the following connection types',
+          conns:[
+            { icon:'bolt', label:'RJ-45' },
+            { icon:'wifi', label:'Wi-Fi' },
+            { icon:'signal_cellular_alt', label:'Mobile' },
+            { icon:'cable', label:'USB-C' }
+          ]},
+        { domId:'history', navLabel:'Connection history', type:'connhistory', title:'Connection history',
+          cols:['Connection type','Status','Event time'],
+          histRows:[
+            { id:'ch1', icon:'wifi', name:'Wi-Fi [In-use]', sub:'Jamba-juice-NYC location 1243545', status:'Connected', time:'4:52 PM, 10/31/2022',
+              details:[ this.kvRow('IP type','DHCP'), this.kvRow('IP address','01.01.01'), this.kvRow('Wi-Fi band','2.4 Ghz'), this.kvRow('MAC address','01.01.01') ] },
+            { id:'ch2', icon:'device_hub', name:'USB-C', sub:'', status:'Disconnected', time:'4:35 PM, 10/31/2022',
+              details:[ this.kvRow('IP type','DHCP'), this.kvRow('IP address','01.01.01'), this.kvRow('MAC address','01.01.01') ] },
+            { id:'ch3', icon:'bolt', name:'RJ-45', sub:'', status:'Connected', time:'4:34 PM, 10/31/2022',
+              details:[ this.kvRow('IP type','DHCP'), this.kvRow('IP address','01.01.01'), this.kvRow('MAC address','01.01.01') ] },
+            { id:'ch4', icon:'wifi', name:'Wi-Fi', sub:'Starbucks_Public Wi-Fi', status:'Disconnected', time:'4:52 PM, 10/31/2022',
+              details:[ this.kvRow('IP type','DHCP'), this.kvRow('IP address','01.01.01'), this.kvRow('Wi-Fi band','2.4 Ghz'), this.kvRow('MAC address','01.01.01') ] },
+            { id:'ch5', icon:'device_hub', name:'USB-C', sub:'', status:'Connected', time:'4:34 PM, 10/31/2022',
+              details:[ this.kvRow('IP type','DHCP'), this.kvRow('IP address','01.01.01'), this.kvRow('MAC address','01.01.01') ] }
+          ]}
+      ];
+    }
+    if (tab === 'settings') {
+      return [
+        { domId:'profile', noNav:true, type:'profile', label:'Profile', value:'SettingsMyAdminGaveMe!', valueBadge:'In sync', valueBadgeType:'success' },
+        this.spanel('locktask','Lock Task Mode','Policy','Lock task mode',
+          'Control what users can do while the device is locked, and set an admin password to unlock devices for full access',
+          [
+            this.sFld('Lock task mode','','On'),
+            this.sFld('Admin password','','\u2022\u2022\u2022\u2022\u2022\u2022'),
+            this.sDiv(),
+            this.sSub('What staff members can do before unlocking'),
+            this.sFld('Power off or restart the device','','On'),
+            this.sFld('Access device settings, including Wi-Fi, or change wallpapers','','On'),
+            this.sFld('Access web browser','','On'),
+            this.sFld('Show warnings of system error, including bug report','','On'),
+            this.sFld('Show app navigation bar, including Home, and Overview','','On'),
+            this.sFld('Status bar display','','Show both notifications & system information')
+          ],
+          { badge:'Managed by profile', badgeType:'info', groupTitle:'Policy', groupSub:'Last synced 8:17:05 PM, 2/22/2026' }),
+        this.spanel('posdisplay','POS display','Device setup','POS display',
+          'Control primary mode, screen timeout, theme, and other default options',
+          [
+            this.sFld('Primary Mode','Choose the default screen your staff sees after logging in to this device.','Quick Order'),
+            this.sFld('POS Display Theme','Choose a light or dark color theme for this device\'s display.','Light mode'),
+            this.sFld('Screen Timeout','Set how long the device waits before returning to the login screen.','5 minutes 0 seconds'),
+            this.sFld('Guest Display Mode','Set the display mode for guest-facing screens like drive-thru order confirmation.','In-store')
+          ],
+          { groupTitle:'Device setup', groupSub:'Last updated 8:17:05 PM, 2/22/2026' }),
+        this.spanel('foh','Front of House, takeout & delivery','Device setup','Front of house, takeout & delivery',
+          'Configure revenue centers, service areas, and order handling for dine-in, takeout, and delivery.',
+          [
+            this.sSub('Service setup'),
+            this.sFld('Revenue Center','Assign this device to a revenue center for sales tracking and reporting.','Dining Room'),
+            this.sFld('Primary Service Area','Assign a default service area for orders taken on this device.','Take Out (Location default: Dining Room)'),
+            this.sRel([ this.sLink('Manage revenue centers'), this.sLink('Manage service areas') ]),
+            this.sDiv(),
+            this.sSub('Order screen display'),
+            this.sFld('Order Screen Menu View','Choose a menu layout for your order screen','Open view'),
+            this.sFld('Menu Grid Dimensions','Adjust menu grid rows and columns to fit more or fewer items on screen.','5 rows, 3 columns'),
+            this.sFld('Re-enabled Hidden Menus','Turn on menus that are hidden by default so your staff can access them from this device.','None'),
+            this.sFld('Default Item Selection Mode','Let staff select and edit multiple items on an order at once.','Multiple Items'),
+            this.sFld('Enable Quote Time','Display current takeout and delivery quote times in the action bar.','No'),
+            this.sFld('Enable Stock Keeping Unit (SKU)s','Enable SKU search and barcode scanning to quickly add items to orders.','No')
+          ]),
+        this.spanel('payments','Payments & receipts','Device setup','Payments & Receipts',
+          'Manage payment methods, digital receipts, tips, and guest feedback for this device.',
+          [
+            this.sSub('Receipts & tipping'),
+            this.sFld('Digital Receipts','Let guests add a tip, sign, and choose a digital or printed receipt on this device.','Yes'),
+            this.sFld('Guest Feedback','Prompt guests to share feedback after they complete payment on this device.','Yes'),
+            this.sFld('Disable tipping','Turn off tipping on this device when you don\'t want guests to tip.','No, allow tipping'),
+            this.sFld('Show Suggested Tip Amounts','Show suggested tip amounts on digital receipts from this device.','Yes (Location default: Yes)'),
+            this.sFld('Always Print Receipt','Always print a physical receipt, even when a guest chooses a digital or no-receipt option.','No'),
+            this.sRel([ this.sLink('Configure guest receipts','tune') ]),
+            this.sDiv(),
+            this.sSub('Payment methods'),
+            this.sFld('EMV Enabled','Accept chip card payments using an EMV-compatible card reader on this device.','No'),
+            this.sFld('Credit Card Pre-Authorization','Allow credit card pre-authorizations when a card is swiped on the order screen.','Not enabled (Location default: Enabled)'),
+            this.sFld('Payments on Kiosk','Allow guests to pay for their orders directly at this kiosk.','Not enabled'),
+            this.sRel([ this.sLink('Manage credit card pre-authorization') ]),
+            this.sDiv(),
+            this.sSub('Cash payments'),
+            this.sFld('Allow Cash Payments','Allow staff to accept cash payments on this device.','Yes'),
+            this.sFld('Open Cash Drawer','Automatically open the cash drawer when a guest pays with cash.','No'),
+            this.sFld('Cash Receipt Options','Choose whether to prompt for, automatically print, or skip receipts on cash payments.','Default'),
+            this.sRel([ this.sLink('Manage cash drawers') ])
+          ]),
+        this.spanel('kitchen','Kitchen','Device setup','Kitchen',
+          'Set up kitchen display views, prep stations, and ticket fulfillment for this device.',
+          [
+            this.sSub('Kitchen routing'),
+            this.sFld('Kitchen Expediter','Show a consolidated view of all prep station tickets on this kitchen display.','No'),
+            this.sFld('Two-Level Fulfillment','Add a second expediter screen for two-level ticket fulfillment.','First'),
+            this.sFld('Prep Stations','Assign this device to one or more prep stations to receive the right tickets.','Eggs, Pancakes'),
+            this.sFld('Device Default Dining Option','Automatically apply a dining option to every order placed on this device.','Off (Location default: Dine In)'),
+            this.sFld('Production Items','Choose which production items to display on this kitchen device.','No production items configured'),
+            this.sFld('Ticket Display Options','Filter which tickets appear on this display by course and dining option.','Dine In, Take Out, Curbside, Delivery'),
+            this.sRel([ this.sLink('Manage prep stations'), this.sLink('Manage dining options'), this.sLink('Manage production items') ]),
+            this.sDiv(),
+            this.sSub('KDS display'),
+            this.sFld('KDS View','Choose how tickets are organized on this kitchen display to help your staff work faster.','New Grid View'),
+            this.sFld('New Ticket Sound','Play a sound when a new ticket appears on this kitchen display.','Default notification sound'),
+            this.sFld('Double Tap to Fulfill, Unfulfill','Choose whether double-tap fulfills, unfulfills, or does both for tickets.','Double tap to fulfill'),
+            this.sFld('Average Fulfillment Time','Show the average time it takes to fulfill tickets on this kitchen display.','No, don\'t show timers'),
+            this.sRel([ this.sLink('Manage kitchen setup') ]),
+            this.sDiv(),
+            this.sSub('Ticket printing'),
+            this.sFld('Auto-print Fulfilled Tickets','Automatically print tickets from selected stations when they\'re fully fulfilled.','None'),
+            this.sFld('Non-Printing Prep Stations','Choose which prep stations don\'t print tickets for orders from this device.','None'),
+            this.sRel([ this.sLink('Configure kitchen tickets','tune') ])
+          ]),
+        this.spanel('advanced','Advanced','Device setup','Advanced',
+          'Configure advanced device features like offsite use, and device groups.',
+          [
+            this.sSub('Using Toast on the go'),
+            this.sFld('Cloud Print','Print over cellular or Wi-Fi when this device isn\'t on the local network.','Disabled'),
+            this.sFld('Away Mode','Turn on away mode to disable printing and the cash drawer when using this device offsite.','Off'),
+            this.sDiv(),
+            this.sSub('Device behaviors'),
+            this.sFld('Device Group','Group devices together so they only see orders created within the same group.','No device group'),
+            this.sFld('Order Purge Threshold','Set the maximum number of orders stored on this device before older ones are removed.','800 orders'),
+            this.sFld('Override Blank Tab Name Prompt','Allow staff to leave the tab name blank in Quick Order mode.','No'),
+            this.sFld('Bluetooth Easy Pairing','Automatically enter the pairing PIN when connecting a supported Bluetooth device.','Disabled'),
+            this.sFld('Force Mirroring on Second Screen','Mirror this device\'s screen to a second display connected by HDMI.','Disabled')
+          ])
+      ];
+    }
+    // system & support
+    return [
+      { domId:'compliance', navLabel:'Compliance', cat:'System', type:'compliance', title:'Compliance', groupTitle:'System',
+        statuses:[
+          { label:'PCI compliance status', text:'Non-compliant', dot:'#F2B100' },
+          { label:'Policy compliance status', text:'Compliant', dot:'#71B314' }
+        ],
+        reasonLabel:'Non-compliance reason', reasonValue:'Firmware Not Supported' },
+      { domId:'versions', navLabel:'Versions', cat:'System', type:'kv', title:'Versions',
+        rows:[ this.kvRow('Toast POS application version','2.60.15'), this.kvRow('Firmware version','1.1.58','','Check update'), this.kvRow('Android build number','1.06.00RC1'), this.kvRow('Operating system','Android 13') ]},
+      { domId:'subscriptions', navLabel:'Subscriptions', cat:'Support', type:'subscriptions', title:'Subscriptions', groupTitle:'Support',
+        subTitle:'Device software subscription',
+        subDesc:'Required device software subscription for your Toast POS tablet or handheld. Includes access to the Toast platform',
+        rowLabel:'Software monthly subscription', rowBadge:'Active', linkLabel:'View and manage' },
+      { domId:'warranty', navLabel:'Warranty', cat:'Support', type:'warranty', title:'Warranty', headerBadge:'In warranty', headerBadgeType:'success',
+        wStart:'Dec 15, 2023', wEnd:'Dec 15, 2028', wPct:'52%',
+        rows:[ this.kvRow('Days remaining','1,420'), this.kvRow('Coverage','Parts & labor'), this.kvRow('Start date','Dec 15, 2023'), this.kvRow('Expires','Dec 15, 2028') ]},
+      { domId:'applications', navLabel:'Applications', cat:'Advanced', type:'detailpanel', layout:'apptable', title:'Applications', groupTitle:'Advanced',
+        appCols:['Application name','Version','State'],
+        baseApps:[
+          { name:'Toast POS', version:'1.0', state:'Installed' },
+          { name:'Toast Guardian', version:'1.0', state:'Installed' },
+          { name:'Hardware Diagnostic Test App', version:'1.0', state:'Installed' }
+        ],
+        moreBand:'System apps',
+        moreApps:[
+          { name:'Toast A/B Updater', version:'1.0', state:'Installed' },
+          { name:'Toast Authenticator', version:'1.0', state:'Installed' },
+          { name:'Toast POS Updater', version:'1.0', state:'Installed' },
+          { name:'Toast Provisioner', version:'1.0', state:'Installed' },
+          { name:'Memfault Test App', version:'1.0', state:'Installed' },
+          { name:'Upgrade MCU', version:'1.0', state:'Installed' },
+          { name:'Toast OS Service Framework', version:'1.0', state:'Installed' }
+        ],
+        showMoreLabel:'Show system apps', hideMoreLabel:'Hide system apps' },
+      { domId:'software', navLabel:'Software details', cat:'Advanced', type:'detailpanel', layout:'kvsections', title:'Software details',
+        baseGroups:[
+          { band:'Operating system', rows:[ this.kvRow('System language','English'), this.kvRow('Security patch level','2024-09-05') ] }
+        ],
+        moreGroups:[
+          { band:'System details', rows:[
+            this.kvRow('Android build number','1.06.00RC1'),
+            this.kvRow('Android build time','2025/04/17'),
+            this.kvRow('API level','34'),
+            this.kvRow('Device policy version','1989900'),
+            this.kvRow('Device policy name','1.98.99-asys-26694'),
+            this.kvRow('Kernel version','Linux version 5.4.274'),
+            this.kvRow('Boot loader version','--')
+          ] }
+        ],
+        showMoreLabel:'Show details', hideMoreLabel:'Hide details' },
+      { domId:'hardware', navLabel:'Hardware details', cat:'Advanced', type:'detailpanel', layout:'kvsections', title:'Hardware',
+        baseGroups:[
+          { band:'Toast device information', rows:[
+            this.kvRow('Brand','Toast'),
+            this.kvRow('Model name','Toast Go 3 Handheld'),
+            this.kvRow('Model number','TG310'),
+            this.kvRow('Serial number','G129382490d'),
+            this.kvRow('Base band version','EG21GLGDR0703M1G')
+          ] },
+          { band:'System', rows:[
+            this.kvRow('RAM','4.2 / 16 GB used'),
+            this.kvRow('Storage','175 GB / 250 GB used'),
+            this.kvRow('CPU','qcom')
+          ] }
+        ],
+        moreGroups:[
+          { band:'Display', rows:[
+            this.kvRow('Display resolution','720px x 1600px'),
+            this.kvRow('Display density','1'),
+            this.kvRow('Display refresh rate','60 frames/second'),
+            this.kvRow('Display state','ON')
+          ] },
+          { band:'Battery', rows:[
+            this.kvRow('Battery shutdown temperature','90\u00B0C'),
+            this.kvRow('Battery throttling temperature','80\u00B0C')
+          ] },
+          { band:'Thermal limits', rows:[
+            this.kvRow('CPU shutdown temperature','115\u00B0C'),
+            this.kvRow('CPU throttling temperature','95\u00B0C'),
+            this.kvRow('GPU shutdown temperature','115\u00B0C'),
+            this.kvRow('GPU throttling temperature','95\u00B0C'),
+            this.kvRow('Skin shutdown temperature','95\u00B0C'),
+            this.kvRow('Skin throttling temperature','40\u00B0C')
+          ] }
+        ],
+        showMoreLabel:'Show details', hideMoreLabel:'Hide details' }
+    ];
+  }
+
+  buildNav(sections) {
+    const groups = [];
+    let cur = null;
+    let first = true;
+    for (const s of sections) {
+      if (s.noNav) continue;
+      const active = this.state.anchor ? (this.state.anchor === s.domId) : first;
+      first = false;
+      const cat = s.cat || '';
+      if (!cur || cur.cat !== cat) {
+        cur = { cat, hasCat: !!cat, barColor: cat ? '#D7D7DA' : 'transparent', items: [] };
+        groups.push(cur);
+      }
+      cur.items.push({
+        domId:s.domId, label:s.navLabel,
+        bar: active ? '#C12700' : 'transparent',
+        bg: 'transparent',
+        color: active ? '#252525' : '#474747',
+        weight: active ? '600' : '400',
+        onClick: () => this.navTo(s.domId)
+      });
+    }
+    return groups;
+  }
+
+  decorateSections(sections) {
+    const onFwLink = (e) => { e.preventDefault(); this.openFwCheck(); };
+    return sections.map((s, i) => {
+      const hb = s.headerBadge ? this.badge(s.headerBadgeType) : null;
+      const vb = s.valueBadge ? this.badge(s.valueBadgeType) : null;
+      const pb = s.panelBadge ? this.badge(s.panelBadgeType) : null;
+      const open = !!this.state.openPanels[s.domId];
+      const more = !!this.state.showMore[s.domId];
+      const sbb = s.badge ? this.badge(s.badgeType) : null;
+      // detail panel content
+      let appRows = [], visibleGroups = [];
+      if (s.type === 'detailpanel') {
+        if (s.layout === 'apptable') {
+          (s.baseApps||[]).forEach(a => appRows.push({ isData:true, isBand:false, band:'', name:a.name, version:a.version, state:a.state }));
+          if (more) {
+            appRows.push({ isData:false, isBand:true, band:s.moreBand||'', name:'', version:'', state:'' });
+            (s.moreApps||[]).forEach(a => appRows.push({ isData:true, isBand:false, band:'', name:a.name, version:a.version, state:a.state }));
+          }
+        } else {
+          visibleGroups = (s.baseGroups||[]).concat(more ? (s.moreGroups||[]) : []);
+        }
+      }
+      return {
+        ...s,
+        hasGroupTitle: !!s.groupTitle,
+        groupTitle: s.groupTitle || '',
+        hasGroupSub: !!s.groupSub, groupSub: s.groupSub || '',
+        plainCard: s.type !== 'iqhelp' && s.type !== 'profile' && s.type !== 'collapsible' && s.type !== 'detailpanel' && s.type !== 'connhistory' && s.type !== 'settingspanel' && s.type !== 'printerinfo' && s.type !== 'printerissues' && s.type !== 'connecteddevices' && s.type !== 'cashdrawers' && s.type !== 'skeleton',
+        hasHeaderBadge: !!s.headerBadge,
+        headerBadge: s.headerBadge || '', headerBadgeFg: hb?hb.fg:'', headerBadgeBg: hb?hb.bg:'',
+        hasAction: !!s.action, actionLabel: s.action || '', actionIcon: s.actionIcon || 'arrow_forward',
+        isKv: s.type==='kv', isMetrics: s.type==='metrics', isIssues: s.type==='issues', isTable: s.type==='table', isWarranty: s.type==='warranty',
+        isIqHelp: s.type==='iqhelp', isDeviceSummary: s.type==='devicesummary', isConnLatest: s.type==='connlatest',
+        isConnEnabled: s.type==='connenabled', isProfile: s.type==='profile', isCollapsible: s.type==='collapsible',
+        isConnHistory: s.type==='connhistory',
+        conns: s.conns || [],
+        cols: s.cols || [], col1Head:(s.cols||[])[0]||'', col2Head:(s.cols||[])[1]||'', col3Head:(s.cols||[])[2]||'',
+        histRows: (s.histRows||[]).map(h => this.decorateHistRow(h)),
+        isPrinterInfo: s.type==='printerinfo', isPrinterIssues: s.type==='printerissues',
+        isConnectedDevices: s.type==='connecteddevices', isCashDrawers: s.type==='cashdrawers',
+        isSkeleton: s.type==='skeleton', lines: s.lines || [],
+        isReceiptPrinters: s.type==='receiptprinters', isAccessories: s.type==='accessories',
+        isCompliance: s.type==='compliance', isDetailPanel: s.type==='detailpanel',
+        isSubscriptions: s.type==='subscriptions',
+        subDesc: s.subDesc||'', rowLabel: s.rowLabel||'', rowBadge: s.rowBadge||'', linkLabel: s.linkLabel||'',
+        isSettingsPanel: s.type==='settingspanel',
+        hasBadge: !!s.badge, badge: s.badge||'', badgeFg: sbb?sbb.fg:'', badgeBg: sbb?sbb.bg:'',
+        blocks: (s.blocks||[]).map(b => ({
+          ...b,
+          isSub: b.kind==='subheading', isField: b.kind==='field', isRelated: b.kind==='related', isDivider: b.kind==='divider',
+          text: b.text||'', label: b.label||'', desc: b.desc||'', value: b.value||'', hasDesc: !!b.desc,
+          links: (b.links||[]).map(l => ({ label:l.label, icon:l.icon||'settings' }))
+        })),
+        layoutApp: s.layout==='apptable', layoutKv: s.layout==='kvsections',
+        appCols: s.appCols || [], appCol1:(s.appCols||[])[0]||'', appCol2:(s.appCols||[])[1]||'', appCol3:(s.appCols||[])[2]||'', appRows, visibleGroups,
+        statuses: s.statuses || [], reasonLabel: s.reasonLabel || '', reasonValue: s.reasonValue || '',
+        more, moreLabel: more ? (s.hideMoreLabel||'Hide details') : (s.showMoreLabel||'Show details'),
+        moreCaret: more ? '180deg' : '0deg', onMoreToggle: () => this.toggleMore(s.domId),
+        printers: (s.printers||[]).map(p => this.decoratePrinter(p)),
+        items: (s.items||[]).map(a => this.decorateAccessory(a)),
+        rows: (s.rows||[]).map(r => (r && r.hasLink) ? Object.assign({}, r, { onLink: onFwLink }) : r), metrics: s.metrics || [], issues: s.issues || [], trows: s.trows || [],
+        subRows: s.subRows || [], subTitle: s.subTitle || '', checks: s.checks || [], openRows: s.openRows || [],
+        desc: s.desc || '', iqAction: s.iqAction || '', img: s.img || '',
+        label: s.label || '', value: s.value || '',
+        valueBadge: s.valueBadge || '', valueBadgeFg: vb?vb.fg:'', valueBadgeBg: vb?vb.bg:'',
+        panelBadge: s.panelBadge || '', panelBadgeFg: pb?pb.fg:'', panelBadgeBg: pb?pb.bg:'',
+        panelOpen: open, panelCaret: open ? '180deg' : '0deg', onPanelToggle: () => this.togglePanel(s.domId),
+        col1:s.col1||'', col2:s.col2||'', col3:s.col3||'',
+        wStart:s.wStart||'', wEnd:s.wEnd||'', wPct:s.wPct||'0%'
+      };
+    });
+  }
+
+  renderVals() {
+    const showThumb = this.props.showThumbnails ?? true;
+    const isTable = this.state.view === 'table';
+    const dev = this.devices().find(d => d.id === this.state.deviceId) || this.devices()[0];
+
+    const tabs = this.tabDefs().map(t => ({
+      id:t.id, label:t.label,
+      onClick: () => this.setTab(t.id),
+      color: this.state.tab===t.id ? '#252525' : '#666666',
+      border: this.state.tab===t.id ? '#C12700' : 'transparent'
+    }));
+
+    const rawSections = this.sectionsFor(this.state.tab);
+    const navGroups = this.buildNav(rawSections);
+    const sections = this.decorateSections(rawSections);
+
+    const isPrinter = dev.type === 'printer';
+
+    return {
+      isTable, isDetails: !isTable,
+      rows: this.buildRows(showThumb),
+      scrollRef: (el) => { this._scroll = el; },
+      onScroll: () => this.onScroll(),
+      onBack: () => this.back(),
+      detail: isPrinter ? {
+        name: dev.name, model:'TP300 - Toast Printing Hub', serial:'G106D52D70044',
+        img: dev.img || 'assets/devices/printer.png',
+        connName:'Ethernet (LAN)', ip:'192.164.13.157', storagePct:'64%', alertCount:'1'
+      } : {
+        name: dev.name, model: dev.sub, serial: dev.serial, img: dev.img || 'assets/devices/toast-flex.png',
+        connName:'Ethernet (LAN)', ip: dev.ip || '192.168.1.41', storagePct:'64%', alertCount:String(dev.alerts || 0)
+      },
+      tabs, navGroups, sections,
+      fwOpen: this.state.fwDialog !== null,
+      fwChecking: this.state.fwDialog === 'checking',
+      fwDone: this.state.fwDialog === 'done',
+      onCloseFw: () => this.closeFwDialog()
+    };
+  }
+}
+</script>
+</body>
+</html>

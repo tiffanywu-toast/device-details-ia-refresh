@@ -1,47 +1,51 @@
-# Device Management Strategy Visualization
+# Device Hub Prototypes
 
-Interactive HTML visualization of the Device Management product evolution through different phases.
+A central repository for Device Hub prototypes used for concept exploration and user testing.
 
-## Hosting on GitHub Pages
+## Repository Structure
 
-### Option 1: Create a separate repository (Recommended)
+Each prototype lives in its own folder with dedicated documentation:
 
-1. Create a new repository in your enterprise GitHub (e.g., `device-management-strategy`)
-2. Push this folder to the new repository:
-   ```bash
-   git remote add origin git@github.toasttab.com:toasttab/device-management-strategy.git
-   git push -u origin main
-   ```
-3. Go to repository Settings → Pages
-4. Under "Source", select the branch (e.g., `main`) and folder (e.g., `/ (root)`)
-5. Your site will be available at: `https://toasttab.github.io/device-management-strategy/`
+### `/device-details-new-ia/`
+New information architecture prototype for Device Details page.
+- Contains design mockups and assets
+- See folder for detailed specifications
 
-### Option 2: Use existing repository with gh-pages branch
+### `/device-management-visual/`
+Interactive visualization of Device Management product strategy and feature evolution.
+- See [`device-management-visual/SETUP.md`](device-management-visual/SETUP.md) for setup instructions
+- Open `index.html` in a browser or run a local server
 
-1. Create a `gh-pages` branch:
-   ```bash
-   git checkout -b gh-pages
-   git push -u device-hub-test gh-pages
-   ```
-2. Go to repository Settings → Pages
-3. Under "Source", select `gh-pages` branch
-4. Your site will be available at: `https://toasttab.github.io/device-hub-spa/`
+## Adding New Prototypes
 
-### Option 3: Use GitHub Pages with a docs folder
+When creating a new prototype:
 
-1. Create a `docs` folder and move `index.html` there
-2. Go to repository Settings → Pages
-3. Under "Source", select `/docs` folder
-4. Your site will be available at: `https://toasttab.github.io/device-hub-spa/`
+1. Create a new folder with a descriptive name (e.g., `/feature-name-prototype/`)
+2. Include a README or documentation file within the folder
+3. Update this main README with a brief description and link
+4. Keep prototype-specific files self-contained within their folder
 
 ## Local Development
 
-Open `index.html` directly in a browser, or use a local server:
+For HTML prototypes, you can open files directly in a browser or use a local server:
 
 ```bash
+# Using Python
 python3 -m http.server 8000
+
+# Using Node.js
+npx serve
+
+# Using PHP
+php -S localhost:8000
 ```
 
-Then visit `http://localhost:8000`
+Then navigate to the appropriate prototype folder (e.g., `http://localhost:8000/device-management-visual/`)
 
-# device-management-test-repo
+## Purpose
+
+This repository serves as a workspace for:
+- Rapid prototyping and experimentation
+- User testing and feedback sessions
+- Concept validation before full implementation
+- Design iteration and exploration
